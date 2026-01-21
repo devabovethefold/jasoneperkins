@@ -1,0 +1,8 @@
+@theme {
+	--content-width-max: calc((1200 / 16) * 1rem);
+	--breakout-width-max: calc((1300 / 16) * 1rem);
+	--gap-width: clamp(0.25rem, -0.25rem + 1.25vw, 0.75rem);
+	--gap-count: 7;
+
+	--font-scale: 1.2;
+}

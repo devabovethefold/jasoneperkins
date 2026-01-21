@@ -1,0 +1,42 @@
+@import "tailwindcss";
+
+@utility grid-cols-content {
+	grid-template-columns:
+		[screen-start]
+		0px
+		[fullwidth-start]
+		1fr
+		[breakout-start]
+		minmax(
+			0px,
+			calc((var(--breakout-width-max) - var(--content-width-max)) / 2)
+		)
+		[content-start]
+		min(
+			calc((var(--content-width-max) - var(--gap-width)) / 2),
+			calc((100% - (var(--gap-count) * var(--gap-width))) / 2)
+		)
+		[center]
+		min(
+			calc((var(--content-width-max) - var(--gap-width)) / 2),
+			calc((100% - (var(--gap-count) * var(--gap-width))) / 2)
+		)
+		[content-end]
+		minmax(
+			0px,
+			calc((var(--breakout-width-max) - var(--content-width-max)) / 2)
+		)
+		[breakout-end]
+		1fr
+		[fullwidth-end]
+		0px
+		[screen-end];
+
+	& > * {
+		grid-column: content;
+	}
+}
+
+section {
+	@apply grid grid-cols-content gap-(--gap-width);
+}

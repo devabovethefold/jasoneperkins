@@ -4,6 +4,11 @@ import Layout from "@layouts/Common.astro"
 const title = "My Web Portfolio"
 ---
 
-<Layout>
-	<p><span class="underline">Hello world!</span> This is HTML5 Boilerplate.</p>
+<Layout {title}>
+	<section>
+		<h1>{title}</h1>
+		<p>
+			<span class="underline">Hello world!</span> This is HTML5 Boilerplate.
+		</p>
+	</section>
 </Layout>

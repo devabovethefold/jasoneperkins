@@ -1,0 +1,52 @@
+h1 {
+	font-size: calc(1rem * pow(var(--font-scale), 6));
+}
+
+h2 {
+	font-size: calc(1rem * pow(var(--font-scale), 5));
+}
+
+h3 {
+	font-size: calc(1rem * pow(var(--font-scale), 4));
+}
+
+h4 {
+	font-size: calc(1rem * pow(var(--font-scale), 3));
+}
+
+h5 {
+	font-size: calc(1rem * pow(var(--font-scale), 2));
+}
+
+h6 {
+	font-size: calc(1rem * pow(var(--font-scale), 1));
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+	font-weight: 700;
+	line-height: 1.15;
+	letter-spacing: -0.022;
+}
+
+p {
+	font-size: calc(1rem * pow(var(--font-scale), 0));
+}
+
+.small {
+	font-size: calc(1rem * pow(var(--font-scale), -1));
+}
+
+.tiny {
+	font-size: calc(1rem * pow(var(--font-scale), -2));
+}
+
+p,
+.small,
+.tiny {
+	line-height: 1.6;
+}
