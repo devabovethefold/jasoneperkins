@@ -1,5 +1,7 @@
 ---
 import {ClientRouter} from "astro:transitions"
+import CommonHeader from "@landmarks/common/Header.astro"
+import CommonFooter from "@landmarks/common/Footer.astro"
 
 import "@styles/global.css"
 import "@styles/layouts/content.css"
@@ -32,10 +34,10 @@ const {title = "No Title Provided"} = Astro.props
 	</head>
 
 	<body>
-		<header></header>
+		<CommonHeader />
 		<main>
 			<slot />
 		</main>
-		<footer></footer>
+		<CommonFooter />
 	</body>
 </html>
