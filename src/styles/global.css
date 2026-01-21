@@ -8,6 +8,9 @@
 /* base */
 @import "./base/typography.css";
 
+/* landmarks */
+@import "./landmarks/sections.css";
+
 /* components */
 @import "./components/buttons.css";
 
