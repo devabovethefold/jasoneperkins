@@ -66,22 +66,15 @@ const process = content.find(section => section.role === 'Process') as
           </header>
         )}
         {process?.body && <PortableText value={process.body} />}
-        {(process?.images[0]?.cdnUrl || process?.images[0]?.asset?.url) && (
-          <Image
-            src={process.images[0].cdnUrl || process.images[0].asset?.url!}
-            alt={process.images[0].altText || ''}
-            width={800}
-            height={800}
-          />
-        )}
-        {(process?.images[1]?.cdnUrl || process?.images[1]?.asset?.url) && (
-          <Image
-            src={process.images[1].cdnUrl || process.images[1].asset?.url!}
-            alt={process.images[1].altText || ''}
-            width={800}
-            height={800}
-          />
-        )}
+        {process?.images &&
+          process?.images.map(img => (
+            <Image
+              src={img.cdnUrl || img.asset?.url!}
+              alt={img.altText || ''}
+              width={800}
+              height={800}
+            />
+          ))}
       </section>
     )
   }
