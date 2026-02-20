@@ -23,10 +23,7 @@ const {info, content, seo}: {info: Info; content: Section[]; seo: SEO} =
 
 // Content
 const benefits = content.find(section => section.role === 'Benefits')
-console.log(
-  '[DEBUG] Benefits Images:',
-  JSON.stringify(benefits?.images, null, 2)
-)
+const process = content.find(section => section.role === 'Process')
 ---
 
 <Layout {info} {seo}>
@@ -51,6 +48,28 @@ console.log(
             <Image
               src={benefits.images[0].cdnUrl || benefits.images[0].asset?.url!}
               alt={benefits.images[0].altText || ''}
+              width={800}
+              height={800}
+            />
+          )}
+      </section>
+    )
+  }
+  {
+    process && (
+      <section>
+        {process.title && (
+          <header>
+            <h2>{process.title}</h2>
+            <p>{process.subTitle}</p>
+          </header>
+        )}
+        {process.body && <PortableText value={process.body} />}
+        {process.images &&
+          (process.images[0].cdnUrl || process.images[0].asset?.url) && (
+            <Image
+              src={process.images[0].cdnUrl || process.images[0].asset?.url!}
+              alt={process.images[0].altText || ''}
               width={800}
               height={800}
             />
