@@ -1,5 +1,24 @@
 {
   "extends": "astro/tsconfigs/strict",
   "include": [".astro/types.d.ts", "**/*"],
-  "exclude": ["dist"]
+  "exclude": ["dist"],
+  "compilerOptions": {
+    "paths": {
+      "@assets/*": ["./src/assets/*"],
+      "@components/*": ["./src/components/*"],
+      "@constants/*": ["./utilities/sanity/constants/*"],
+      "@content/*": ["./src/content/*"],
+      "@documents/*": ["./utilities/sanity/documents/*"],
+      "@images/*": ["./src/assets/images/*"],
+      "@interfaces/*": ["./utilities/sanity/interfaces/*"],
+      "@landmarks/*": ["./src/landmarks/*"],
+      "@layouts/*": ["./src/layouts/*"],
+      "@logic/*": ["./utilities/sanity/logic/*"],
+      "@objects/*": ["./utilities/sanity/objects/*"],
+      "@queries/*": ["./utilities/sanity/queries/*"],
+      "@registry/*": ["./utilities/sanity/registry/*"],
+      "@sanity/*": ["./utilities/sanity/*"],
+      "@styles/*": ["./src/styles/*"]
+    }
+  }
 }

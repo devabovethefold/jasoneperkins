@@ -1,0 +1,17 @@
+{
+  "name": "jasoneperkins-library-optimizer",
+  "version": "1.0.0",
+  "private": true,
+  "main": "src/index.ts",
+  "scripts": {
+    "deploy": "wrangler deploy --config wrangler.toml"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20240208.0",
+    "wrangler": "^4.66.0"
+  },
+  "dependencies": {
+    "@sanity/client": "^7.15.0",
+    "sanity-plugin-media": "^4.1.1"
+  }
+}

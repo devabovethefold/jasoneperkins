@@ -1,0 +1,18 @@
+@reference "tailwindcss";
+
+#container {
+  @apply grid min-h-screen grid-cols-1 grid-rows-[auto_1fr_auto] overflow-x-hidden;
+  grid-template-areas: 'header' 'main' 'footer';
+}
+
+#container > header {
+  grid-area: header;
+}
+
+#container > main {
+  grid-area: main;
+}
+
+#container > footer {
+  grid-area: footer;
+}

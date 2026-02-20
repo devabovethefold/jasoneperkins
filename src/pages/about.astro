@@ -1,0 +1,29 @@
+---
+// Layout
+import Layout from '@layouts/Common.astro'
+
+// Sanity
+import {fetchPage} from '@sanity/queries/page'
+
+// Types
+import type {Page} from '@sanity/interfaces/page'
+import type {Info} from '@sanity/interfaces/info'
+import type {Section} from '@sanity/interfaces/section'
+import type {SEO} from '@sanity/interfaces/seo'
+
+// Logic
+const slug = Astro.url.pathname.split('/').pop() || 'index'
+const page: Page = await fetchPage(slug)
+const {info, content, seo}: {info: Info; content: Section[]; seo: SEO} =
+  page as Page
+---
+
+<Layout {info} {seo}>
+  <header>
+    <hgroup>
+      <h1>{info.title}</h1>
+      <p>{info.subTitle}</p>
+    </hgroup>
+  </header>
+  <button class="btn btn-success">Hello</button>
+</Layout>

@@ -1,0 +1,22 @@
+@function --responsive(--min, --max) {
+  --mobileNum: 640;
+  --desktopNum: 1280;
+
+  --mobileBreak: calc(--mobileNum * 1px);
+  --desktopBreak: calc(--desktopNum * 1px);
+
+  --minNum: calc(--min * 16);
+  --maxNum: calc(--max * 16);
+
+  --minSize: calc(--min * 1rem);
+  --maxSize: calc(--max * 1rem);
+
+  result: clamp(
+    var(--minSize),
+    calc(
+      var(--minSize) + (var(--maxNum) - var(--minNum)) *
+        ((100vw - var(--mobileBreak)) / (var(--desktopNum) - var(--mobileNum)))
+    ),
+    var(--maxSize)
+  );
+}

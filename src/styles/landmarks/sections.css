@@ -1,0 +1,5 @@
+@reference "tailwindcss";
+
+section {
+  @apply container mx-auto;
+}

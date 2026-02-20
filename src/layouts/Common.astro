@@ -1,0 +1,35 @@
+---
+// Landmarks
+import Head from '@landmarks/Head.astro'
+import Header from '@landmarks/Header.astro'
+import Hero from '@landmarks/Hero.astro'
+import Footer from '@landmarks/Footer.astro'
+
+// Styles
+import '@styles/global.css'
+import '@styles/layouts/common.css'
+
+// Types
+interface Props {
+  info: {
+    title: string
+  }
+  seo: any
+}
+
+// Props
+const {info, seo} = Astro.props
+const {title = 'No Title'} = info
+---
+
+<html lang="en-US">
+  <Head {title} {seo} />
+  <body id="container">
+    <Header />
+    <main>
+      <Hero />
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

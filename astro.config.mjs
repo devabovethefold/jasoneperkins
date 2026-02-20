@@ -1,5 +1,49 @@
 // @ts-check
-import { defineConfig } from 'astro/config';
+import { defineConfig, envField, passthroughImageService } from 'astro/config'
+import { loadEnv } from 'vite'
 
-// https://astro.build/config
-export default defineConfig({});
+import alpinejs from '@astrojs/alpinejs'
+import sanity from '@sanity/astro'
+import react from '@astrojs/react'
+import tailwindcss from '@tailwindcss/vite'
+
+import cloudflare from '@astrojs/cloudflare'
+
+const {
+  PUBLIC_SANITY_PROJECT_ID = 'bghrocg0',
+  PUBLIC_SANITY_DATASET = 'production'
+} = loadEnv(process.env.NODE_ENV || 'development', process.cwd(), '')
+
+export default defineConfig({
+  image: {
+    domains: ['assets.jasoneperkins.com']
+  },
+  env: {
+    schema: {
+      PUBLIC_SANITY_PROJECT_ID: envField.string({
+        context: 'client',
+        access: 'public',
+        optional: true
+      }),
+      PUBLIC_SANITY_DATASET: envField.string({
+        context: 'client',
+        access: 'public',
+        optional: true
+      })
+    }
+  },
+  integrations: [
+    sanity({
+      projectId: PUBLIC_SANITY_PROJECT_ID,
+      dataset: PUBLIC_SANITY_DATASET,
+      useCdn: false,
+      apiVersion: '2025-01-28',
+      studioBasePath: '/studio'
+    }),
+    react(),
+    alpinejs()
+  ],
+  vite: {
+    plugins: [tailwindcss()]
+  }
+})

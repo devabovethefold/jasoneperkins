@@ -1,17 +1,57 @@
 ---
+// Layout
+import Layout from '@layouts/Common.astro'
 
+// Components
+import {Image} from 'astro:assets'
+import {PortableText} from 'astro-portabletext'
+
+// Sanity
+import {fetchPage} from '@sanity/queries/page'
+
+// Types
+import type {Page} from '@sanity/interfaces/page'
+import type {Info} from '@sanity/interfaces/info'
+import type {Section} from '@sanity/interfaces/section'
+import type {SEO} from '@sanity/interfaces/seo'
+
+// Logic
+const slug = Astro.url.pathname.split('/').pop() || 'index'
+const page: Page = await fetchPage(slug)
+const {info, content, seo}: {info: Info; content: Section[]; seo: SEO} =
+  page as Page
+
+// Content
+const benefits = content.find(section => section.role === 'Benefits')
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Layout {info} {seo}>
+  <header>
+    <hgroup>
+      <h1>{info.title}</h1>
+      <p>{info.subTitle}</p>
+    </hgroup>
+  </header>
+  {
+    benefits && (
+      <section>
+        {benefits.title && (
+          <header>
+            <h2>{benefits.title}</h2>
+            <p>{benefits.subTitle}</p>
+          </header>
+        )}
+        {benefits.body && <PortableText value={benefits.body} />}
+        {benefits.images && (
+          <Image
+            src={
+              benefits.images[0].cdnUrl || benefits.images[0].asset?.url || ''
+            }
+            alt={benefits.images[0].altText || ''}
+            inferSize={true}
+          />
+        )}
+      </section>
+    )
+  }
+</Layout>

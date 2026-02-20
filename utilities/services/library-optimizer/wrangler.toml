@@ -1,0 +1,15 @@
+name = "jasoneperkins-library-optimizer"
+main = "src/index.ts"
+compatibility_date = "2024-02-15"
+
+[vars]
+SANITY_PROJECT_ID = "bghrocg0"
+SANITY_DATASET = "production"
+# SANITY_WRITE_TOKEN and GEMINI_API_KEY should be set via wrangler secret
+
+[[services]]
+binding = "MOVER_SERVICE"
+service = "jasoneperkins-library-mover"
+
+[observability]
+enabled = true

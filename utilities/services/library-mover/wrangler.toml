@@ -1,0 +1,13 @@
+name = "jasoneperkins-library-mover"
+main = "src/index.ts"
+compatibility_date = "2024-02-15"
+
+[[r2_buckets]]
+binding = "BUCKET"
+bucket_name = "jasoneperkins"
+
+[vars]
+PUBLIC_DOMAIN = "https://assets.jasoneperkins.com"
+
+[observability]
+enabled = true

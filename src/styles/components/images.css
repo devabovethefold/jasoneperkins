@@ -1,0 +1,5 @@
+@reference "tailwindcss";
+
+img {
+  @apply max-w-full rounded-3xl;
+}
