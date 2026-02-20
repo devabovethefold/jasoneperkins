@@ -4,12 +4,52 @@ export interface Env {
   GEMINI_API_KEY: string
   SANITY_PROJECT_ID: string
   SANITY_DATASET: string
-  SANITY_WRITE_TOKEN: string
+  SANITY_LIBRARY_OPTIMIZER: string
   MOVER_SERVICE: Fetcher
 }
 
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
+    const url = new URL(request.url)
+
+    // Handle Webhook Deletions
+    if (url.pathname === '/delete' && request.method === 'POST') {
+      try {
+        const payload = (await request.json()) as any
+        const data = payload.body || payload
+        const originalFilename = data.originalFilename
+
+        if (!originalFilename) {
+          return new Response('Invalid payload: missing originalFilename', {
+            status: 400
+          })
+        }
+
+        const moverRes = await env.MOVER_SERVICE.fetch('http://internal/', {
+          method: 'DELETE',
+          body: JSON.stringify({ filename: originalFilename })
+        })
+
+        if (!moverRes.ok) {
+          throw new Error(`Mover failed: ${await moverRes.text()}`)
+        }
+
+        return new Response(
+          JSON.stringify({ success: true, deleted: originalFilename }),
+          {
+            headers: { 'content-type': 'application/json' }
+          }
+        )
+      } catch (err: any) {
+        console.error('Delete Route Error:', err.message)
+        return new Response(JSON.stringify({ error: err.message }), {
+          status: 500,
+          headers: { 'content-type': 'application/json' }
+        })
+      }
+    }
+
+    // Default Webhook Creation / Update Route
     if (request.method !== 'POST') {
       return new Response('Method not allowed', { status: 405 })
     }
@@ -109,7 +149,7 @@ export default {
       const sanity = createClient({
         projectId: env.SANITY_PROJECT_ID,
         dataset: env.SANITY_DATASET,
-        token: env.SANITY_WRITE_TOKEN,
+        token: env.SANITY_LIBRARY_OPTIMIZER,
         useCdn: false,
         apiVersion: '2024-02-15'
       })

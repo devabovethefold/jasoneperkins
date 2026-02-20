@@ -1,6 +1,6 @@
 @import 'tailwindcss';
 
-@import './abstracts/variables.css';
+@import './abstracts/palette.css';
 
 @import './landmarks/sections.css';
 

@@ -5,13 +5,29 @@ export interface Env {
 
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
-    if (request.method !== 'POST') {
+    if (request.method !== 'POST' && request.method !== 'DELETE') {
       return new Response('Method not allowed', { status: 405 })
     }
 
     try {
       const payload = (await request.json()) as any
       const { sourceUrl, filename } = payload
+
+      if (request.method === 'DELETE') {
+        if (!filename) {
+          return new Response('Missing: filename for deletion', { status: 400 })
+        }
+
+        let finalKey = filename
+        if (!finalKey.includes('.')) {
+          finalKey += '.webp' // We standardize all uploads to .webp
+        }
+
+        await env.BUCKET.delete(finalKey)
+        return new Response(JSON.stringify({ deleted: finalKey }), {
+          headers: { 'content-type': 'application/json' }
+        })
+      }
 
       if (!sourceUrl || !filename) {
         return new Response('Missing: sourceUrl or filename', {

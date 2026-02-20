@@ -45,8 +45,8 @@ const process = content.find(section => section.role === 'Process') as
           </header>
         )}
         {benefits.body && <PortableText value={benefits.body} />}
-        {benefits?.images?.map(img => (
-          <CustomImage image={img} width={800} height={800} />
+        {benefits?.images?.map((img, index) => (
+          <CustomImage image={img} width={800} height={800} lcp={index === 0} />
         ))}
       </section>
     )
@@ -62,9 +62,7 @@ const process = content.find(section => section.role === 'Process') as
         )}
         {process?.body && <PortableText value={process.body} />}
         {process?.images &&
-          process?.images.map(img => (
-            <CustomImage image={img} width={800} height={800} />
-          ))}
+          process?.images.map(img => <CustomImage image={img} inferSize />)}
       </section>
     )
   }

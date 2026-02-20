@@ -5,8 +5,11 @@ export interface Props {
   image: CustomImageType
   width?: number | string
   height?: number | string
-  format?: 'webp' | 'avif' | 'jpeg' | 'png'
+  inferSize?: boolean
+  sizes?: string
+  format?: 'auto' | 'webp' | 'avif' | 'jpeg' | 'png'
   quality?: number | string
+  lcp?: boolean
   class?: string
 }
 
@@ -14,32 +17,81 @@ const {
   image,
   width,
   height,
-  format = 'webp',
+  inferSize = false,
+  sizes = '100vw',
+  format = 'auto',
   quality,
+  lcp = false,
   class: className
 } = Astro.props
 
 const src = image?.cdnUrl || image?.asset?.url || ''
 const alt = image?.altText || ''
 
+let finalWidth: number | undefined =
+  typeof width === 'string' ? parseInt(width, 10) : width
+let finalHeight: number | undefined =
+  typeof height === 'string' ? parseInt(height, 10) : height
+
+if (inferSize && image?.asset?._id) {
+  // Sanity image IDs look like: image-hash-2000x3000-jpg
+  const match = image.asset._id.match(/-(\d+)x(\d+)-/)
+  if (match) {
+    if (!finalWidth) finalWidth = parseInt(match[1], 10)
+    if (!finalHeight) finalHeight = parseInt(match[2], 10)
+  }
+}
+
 // Read the public domain for asset formatting, fallback to jasoneperkins
 const assetDomain =
   import.meta.env.PUBLIC_DOMAIN || 'https://assets.jasoneperkins.com'
 
 let finalSrc = src
+let customSrcset = ''
 
 // If the source is coming from our specific R2 bucket, construct the Cloudflare Image Resizing URL
 if (src && src.startsWith(assetDomain)) {
   const key = src.replace(`${assetDomain}/`, '')
 
+  // Generate the main src
   const params = []
   params.push('onerror=redirect')
-  if (width) params.push(`width=${width}`)
-  if (height) params.push(`height=${height}`)
+  if (finalWidth) params.push(`width=${finalWidth}`)
+  if (finalHeight) params.push(`height=${finalHeight}`)
   if (format) params.push(`format=${format}`)
   if (quality) params.push(`quality=${quality}`)
 
   finalSrc = `${assetDomain}/cdn-cgi/image/${params.join(',')}/${key}`
+
+  // Generate responsive srcset array
+  const defaultWidths = [320, 640, 768, 1024, 1280, 1536, 1920, 2560]
+  const srcsetArray = []
+
+  let validWidths = defaultWidths
+  if (finalWidth) {
+    // Only include srcset widths up to the image's intrinsic max width
+    validWidths = defaultWidths.filter(w => w <= finalWidth)
+    // Guarantee the intrinsic max width is included
+    if (!validWidths.includes(finalWidth)) {
+      validWidths.push(finalWidth)
+    }
+  }
+
+  for (const w of validWidths) {
+    const srcsetParams = []
+    srcsetParams.push('onerror=redirect')
+    srcsetParams.push(`width=${w}`) // Omit height to retain aspect ratio automatically at the edge
+    if (format) srcsetParams.push(`format=${format}`)
+    if (quality) srcsetParams.push(`quality=${quality}`)
+
+    srcsetArray.push(
+      `${assetDomain}/cdn-cgi/image/${srcsetParams.join(',')}/${key} ${w}w`
+    )
+  }
+
+  if (srcsetArray.length > 0) {
+    customSrcset = srcsetArray.join(', ')
+  }
 }
 ---
 
@@ -48,12 +100,14 @@ if (src && src.startsWith(assetDomain)) {
     <img
       src={finalSrc}
       alt={alt}
-      width={width}
-      height={height}
+      width={finalWidth}
+      height={finalHeight}
+      srcset={customSrcset || undefined}
+      sizes={customSrcset ? sizes : undefined}
       class={className}
-      loading="lazy"
-      decoding="async"
-      fetchpriority="auto"
+      loading={lcp ? 'eager' : 'lazy'}
+      decoding={lcp ? 'sync' : 'async'}
+      fetchpriority={lcp ? 'high' : 'auto'}
     />
   )
 }
