@@ -23,7 +23,9 @@ const {info, content, seo}: {info: Info; content: Section[]; seo: SEO} =
 
 // Content
 const benefits = content.find(section => section.role === 'Benefits')
-const process = content.find(section => section.role === 'Process')
+const process = content.find(section => section.role === 'Process') as
+  | Section
+  | undefined
 ---
 
 <Layout {info} {seo}>
@@ -44,10 +46,16 @@ const process = content.find(section => section.role === 'Process')
         )}
         {benefits.body && <PortableText value={benefits.body} />}
         {benefits.images &&
-          (benefits.images[0].cdnUrl || benefits.images[0].asset?.url) && (
+          (benefits.images[0].cdnUrl || benefits.images[0].asset?.url) &&
+          (<Image
+            src={benefits.images[0].cdnUrl || benefits.images[0].asset?.url!}
+            alt={benefits.images[0].altText || ''}
+            width={800}
+            height={800}
+          />)(benefits.images[1].cdnUrl || benefits.images[1].asset?.url) && (
             <Image
-              src={benefits.images[0].cdnUrl || benefits.images[0].asset?.url!}
-              alt={benefits.images[0].altText || ''}
+              src={benefits.images[1].cdnUrl || benefits.images[1].asset?.url!}
+              alt={benefits.images[1].altText || ''}
               width={800}
               height={800}
             />

@@ -124,11 +124,41 @@ export default {
           // title and label are often used by media plugins
           title: finalFilename,
           label: finalFilename,
-          // Custom field for the R2 URL
-          cdnUrl: finalR2Url,
           isProcessed: true
         })
         .commit()
+
+      // Sanity's GraphQL API cannot natively query custom fields on imageAssets.
+      // We must patch the parent document that references this imageAsset and set the altText/cdnUrl there.
+      const query = `*[references($id)]`
+      const referencingDocs = await sanity.fetch(query, { id: docId })
+
+      // For every document that references this image asset, we need to find the specific CustomImage object
+      // and patch its cdnUrl and altText properties so GraphQL can query them.
+      for (const doc of referencingDocs) {
+        if (!doc.content) continue
+
+        // Content is an array of Sections containing an array of images
+        const updatedContent = doc.content.map((section: any) => {
+          if (!section.images) return section
+
+          return {
+            ...section,
+            images: section.images.map((image: any) => {
+              if (image.asset && image.asset._ref === docId) {
+                return {
+                  ...image,
+                  cdnUrl: finalR2Url,
+                  altText: finalAlt
+                }
+              }
+              return image
+            })
+          }
+        })
+
+        await sanity.patch(doc._id).set({ content: updatedContent }).commit()
+      }
 
       return new Response(
         JSON.stringify({

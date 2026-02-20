@@ -9,7 +9,8 @@ export default defineType({
       name: 'altText',
       title: 'Alt Text',
       type: 'string',
-      description: 'Optional: Describe the image for accessibility. Leave blank for decorative images.'
+      description:
+        'Optional: Describe the image for accessibility. Leave blank for decorative images.'
     }),
     defineField({
       name: 'caption',
@@ -22,6 +23,6 @@ export default defineType({
       title: 'CDN URL',
       type: 'url',
       description: 'Optional: Automatically generated CDN URL for the image.'
-    }),
-  ],
+    })
+  ]
 })
