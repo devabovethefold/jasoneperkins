@@ -67,10 +67,16 @@ const process = content.find(section => section.role === 'Process') as
         )}
         {process.body && <PortableText value={process.body} />}
         {process.images &&
-          (process.images[0].cdnUrl || process.images[0].asset?.url) && (
+          (process.images[0].cdnUrl || process.images[0].asset?.url) &&
+          (<Image
+            src={process.images[0].cdnUrl || process.images[0].asset?.url!}
+            alt={process.images[0].altText || ''}
+            width={800}
+            height={800}
+          />)(process.images[1].cdnUrl || process.images[1].asset?.url) && (
             <Image
-              src={process.images[0].cdnUrl || process.images[0].asset?.url!}
-              alt={process.images[0].altText || ''}
+              src={process.images[1].cdnUrl || process.images[1].asset?.url!}
+              alt={process.images[1].altText || ''}
               width={800}
               height={800}
             />
