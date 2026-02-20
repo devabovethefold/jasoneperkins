@@ -3,11 +3,10 @@ import { defineConfig, envField, passthroughImageService } from 'astro/config'
 import { loadEnv } from 'vite'
 
 import alpinejs from '@astrojs/alpinejs'
+import cloudflare from '@astrojs/cloudflare'
 import sanity from '@sanity/astro'
 import react from '@astrojs/react'
 import tailwindcss from '@tailwindcss/vite'
-
-import cloudflare from '@astrojs/cloudflare'
 
 const {
   PUBLIC_SANITY_PROJECT_ID = 'bghrocg0',
@@ -15,9 +14,7 @@ const {
 } = loadEnv(process.env.NODE_ENV || 'development', process.cwd(), '')
 
 export default defineConfig({
-  image: {
-    domains: ['assets.jasoneperkins.com']
-  },
+  adapter: cloudflare(),
   env: {
     schema: {
       PUBLIC_SANITY_PROJECT_ID: envField.string({
@@ -31,6 +28,9 @@ export default defineConfig({
         optional: true
       })
     }
+  },
+  image: {
+    domains: ['assets.jasoneperkins.com']
   },
   integrations: [
     sanity({
