@@ -48,7 +48,8 @@ const benefits = content.find(section => section.role === 'Benefits')
               benefits.images[0].cdnUrl || benefits.images[0].asset?.url || ''
             }
             alt={benefits.images[0].altText || ''}
-            inferSize={true}
+            width={800}
+            height={800}
           />
         )}
       </section>
