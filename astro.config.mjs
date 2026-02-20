@@ -45,6 +45,7 @@ export default defineConfig({
     react(),
     alpinejs()
   ],
+  output: 'server',
   vite: {
     plugins: [tailwindcss()]
   }

@@ -39,6 +39,9 @@ export default {
       const optimizedUrl = new URL(sourceUrl)
       optimizedUrl.searchParams.set('fm', 'webp')
       optimizedUrl.searchParams.set('q', '80')
+      optimizedUrl.searchParams.set('w', '2560')
+      optimizedUrl.searchParams.set('h', '2560')
+      optimizedUrl.searchParams.set('fit', 'max')
 
       const sourceRes = await fetch(optimizedUrl.toString())
       if (!sourceRes.ok) {
