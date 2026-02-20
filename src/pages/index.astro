@@ -3,7 +3,7 @@
 import Layout from '@layouts/Common.astro'
 
 // Components
-import {Image} from 'astro:assets'
+import CustomImage from '@components/CustomImage.astro'
 import {PortableText} from 'astro-portabletext'
 
 // Sanity
@@ -46,12 +46,7 @@ const process = content.find(section => section.role === 'Process') as
         )}
         {benefits.body && <PortableText value={benefits.body} />}
         {benefits?.images?.map(img => (
-          <Image
-            src={img.cdnUrl || img.asset?.url!}
-            alt={img.altText || ''}
-            width={800}
-            height={800}
-          />
+          <CustomImage image={img} width={800} height={800} />
         ))}
       </section>
     )
@@ -68,12 +63,7 @@ const process = content.find(section => section.role === 'Process') as
         {process?.body && <PortableText value={process.body} />}
         {process?.images &&
           process?.images.map(img => (
-            <Image
-              src={img.cdnUrl || img.asset?.url!}
-              alt={img.altText || ''}
-              width={800}
-              height={800}
-            />
+            <CustomImage image={img} width={800} height={800} />
           ))}
       </section>
     )

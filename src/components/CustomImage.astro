@@ -1,0 +1,59 @@
+---
+import type {CustomImage as CustomImageType} from '@interfaces/customImage'
+
+export interface Props {
+  image: CustomImageType
+  width?: number | string
+  height?: number | string
+  format?: 'webp' | 'avif' | 'jpeg' | 'png'
+  quality?: number | string
+  class?: string
+}
+
+const {
+  image,
+  width,
+  height,
+  format = 'webp',
+  quality,
+  class: className
+} = Astro.props
+
+const src = image?.cdnUrl || image?.asset?.url || ''
+const alt = image?.altText || ''
+
+// Read the public domain for asset formatting, fallback to jasoneperkins
+const assetDomain =
+  import.meta.env.PUBLIC_DOMAIN || 'https://assets.jasoneperkins.com'
+
+let finalSrc = src
+
+// If the source is coming from our specific R2 bucket, construct the Cloudflare Image Resizing URL
+if (src && src.startsWith(assetDomain)) {
+  const key = src.replace(`${assetDomain}/`, '')
+
+  const params = []
+  params.push('onerror=redirect')
+  if (width) params.push(`width=${width}`)
+  if (height) params.push(`height=${height}`)
+  if (format) params.push(`format=${format}`)
+  if (quality) params.push(`quality=${quality}`)
+
+  finalSrc = `${assetDomain}/cdn-cgi/image/${params.join(',')}/${key}`
+}
+---
+
+{
+  finalSrc && (
+    <img
+      src={finalSrc}
+      alt={alt}
+      width={width}
+      height={height}
+      class={className}
+      loading="lazy"
+      decoding="async"
+      fetchpriority="auto"
+    />
+  )
+}
