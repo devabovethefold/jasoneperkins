@@ -14,9 +14,7 @@ const {
 } = loadEnv(process.env.NODE_ENV || 'development', process.cwd(), '')
 
 export default defineConfig({
-  adapter: cloudflare({
-    imageService: 'cloudflare'
-  }),
+  adapter: cloudflare(),
   env: {
     schema: {
       PUBLIC_SANITY_PROJECT_ID: envField.string({
@@ -32,6 +30,7 @@ export default defineConfig({
     }
   },
   image: {
+    service: passthroughImageService(),
     domains: ['assets.jasoneperkins.com']
   },
   integrations: [
