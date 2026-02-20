@@ -23,6 +23,10 @@ const {info, content, seo}: {info: Info; content: Section[]; seo: SEO} =
 
 // Content
 const benefits = content.find(section => section.role === 'Benefits')
+console.log(
+  '[DEBUG] Benefits Images:',
+  JSON.stringify(benefits?.images, null, 2)
+)
 ---
 
 <Layout {info} {seo}>
@@ -42,16 +46,15 @@ const benefits = content.find(section => section.role === 'Benefits')
           </header>
         )}
         {benefits.body && <PortableText value={benefits.body} />}
-        {benefits.images && (
-          <Image
-            src={
-              benefits.images[0].cdnUrl || benefits.images[0].asset?.url || ''
-            }
-            alt={benefits.images[0].altText || ''}
-            width={800}
-            height={800}
-          />
-        )}
+        {benefits.images &&
+          (benefits.images[0].cdnUrl || benefits.images[0].asset?.url) && (
+            <Image
+              src={benefits.images[0].cdnUrl || benefits.images[0].asset?.url!}
+              alt={benefits.images[0].altText || ''}
+              width={800}
+              height={800}
+            />
+          )}
       </section>
     )
   }
