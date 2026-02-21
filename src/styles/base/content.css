@@ -1,0 +1,73 @@
+@reference 'tailwindcss';
+
+@utility gap-content {
+  @apply gap-[var(--gap-width)];
+}
+
+@utility py-content {
+  @apply py-[var(--spacing-content-block)];
+}
+
+@utility grid-cols-content-* {
+  options: {
+    types: [ratio, number];
+  }
+
+  --ratio: --value(ratio);
+  --number: --value(number);
+
+  --ratio-left: calc(var(--ratio) * var(--content-width));
+  --ratio-right: calc(var(--content-width) - var(--ratio-left));
+
+  --number-right: min(calc(var(--number) * 0.25rem), var(--content-width));
+  --number-left: calc(var(--content-width) - var(--number-right));
+
+  grid-template-columns:
+    [screen-start]
+    0px
+    [fullwidth-start]
+    1fr
+    [breakout-start]
+    var(--breakout-width)
+    [content-start]
+    var(--ratio-left, var(--number-left))
+    [center]
+    var(--ratio-right, var(--number-right))
+    [content-end]
+    var(--breakout-width)
+    [breakout-end]
+    1fr
+    [fullwidth-end]
+    0px
+    [screen-end];
+}
+
+@utility content {
+  @apply gap-content grid-cols-content-1/2 grid;
+
+  & > * {
+    @apply col-[content];
+  }
+
+  @variant lg {
+    & > :nth-child(1 of .half) {
+      @apply col-end-[center];
+    }
+
+    & > :nth-child(2 of .half) {
+      @apply col-start-[center];
+    }
+
+    &.breakout > * {
+      @apply col-[breakout];
+    }
+
+    &.fullwidth > * {
+      @apply col-[fullwidth];
+    }
+
+    &.screen > * {
+      @apply col-[screen];
+    }
+  }
+}

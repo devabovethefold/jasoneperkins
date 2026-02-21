@@ -22,10 +22,12 @@ const {info, content, seo}: {info: Info; content: Section[]; seo: SEO} =
   page as Page
 
 // Content
-const benefits = content.find(section => section.role === 'Benefits')
-const process = content.find(section => section.role === 'Process') as
-  | Section
-  | undefined
+const benefits: Section | undefined = content.find(
+  section => section.role === 'Benefits'
+)
+const process: Section | undefined = content.find(
+  section => section.role === 'Process'
+)
 ---
 
 <Layout {info} {seo}>
@@ -38,31 +40,47 @@ const process = content.find(section => section.role === 'Process') as
   {
     benefits && (
       <section>
-        {benefits.title && (
-          <header>
-            <h2>{benefits.title}</h2>
-            <p>{benefits.subTitle}</p>
-          </header>
-        )}
-        {benefits.body && <PortableText value={benefits.body} />}
-        {benefits?.images?.map((img, index) => (
-          <CustomImage image={img} width={450} height={450} lcp={index === 0} />
-        ))}
+        <div class="half">
+          {benefits?.images?.map((img, index) => (
+            <CustomImage
+              image={img}
+              width={450}
+              height={450}
+              lcp={index === 0}
+              class="w-full"
+            />
+          ))}
+        </div>
+        <div class="half">
+          {benefits.title && (
+            <header>
+              <h2>{benefits.title}</h2>
+              <p>{benefits.subTitle}</p>
+            </header>
+          )}
+          {benefits.body && <PortableText value={benefits.body} />}
+        </div>
       </section>
     )
   }
   {
     process && (
-      <section>
-        {process.title && (
-          <header>
-            <h2>{process.title}</h2>
-            <p>{process.subTitle}</p>
-          </header>
-        )}
-        {process?.body && <PortableText value={process.body} />}
-        {process?.images &&
-          process?.images.map(img => <CustomImage image={img} inferSize />)}
+      <section class="breakout">
+        <div class="half">
+          {process.title && (
+            <header>
+              <h2>{process.title}</h2>
+              <p>{process.subTitle}</p>
+            </header>
+          )}
+          {process?.body && <PortableText value={process.body} />}
+        </div>
+        <div class="half">
+          {process?.images &&
+            process?.images.map(img => (
+              <CustomImage image={img} inferSize class="w-full" />
+            ))}
+        </div>
       </section>
     )
   }

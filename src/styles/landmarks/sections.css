@@ -1,5 +1,7 @@
 @reference "tailwindcss";
+@import '../abstracts/spacing.css';
+@import '../base/content.css';
 
 section {
-  @apply container mx-auto;
+  @apply py-content content grid;
 }

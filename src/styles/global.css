@@ -1,6 +1,9 @@
 @import 'tailwindcss';
 
 @import './abstracts/palette.css';
+@import './abstracts/spacing.css';
+
+@import './base/content.css';
 
 @import './landmarks/sections.css';
 
