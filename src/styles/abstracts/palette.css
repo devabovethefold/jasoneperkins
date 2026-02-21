@@ -53,4 +53,15 @@
   --color-danger-700: #aa4510;
   --color-danger-800: #83350b;
   --color-danger-900: #652908;
+
+  /* Neutral */
+  --color-neutral-100: hsla(194, 91%, 48%, 0.18);
+  --color-neutral-200: hsla(197, 98%, 46%, 0.34);
+  --color-neutral-300: hsla(200, 96%, 43%, 0.53);
+  --color-neutral-400: hsla(201, 100%, 40%, 0.66);
+  --color-neutral-500: hsla(203, 97%, 39%, 0.79);
+  --color-neutral-600: hsla(207, 97%, 34%, 0.86);
+  --color-neutral-700: hsla(209, 99%, 27%, 0.89);
+  --color-neutral-800: hsla(211, 98%, 21%, 0.92);
+  --color-neutral-900: hsla(213, 95%, 17%, 0.95);
 }

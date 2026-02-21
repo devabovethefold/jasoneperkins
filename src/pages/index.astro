@@ -46,7 +46,7 @@ const process = content.find(section => section.role === 'Process') as
         )}
         {benefits.body && <PortableText value={benefits.body} />}
         {benefits?.images?.map((img, index) => (
-          <CustomImage image={img} width={800} height={800} lcp={index === 0} />
+          <CustomImage image={img} width={450} height={450} lcp={index === 0} />
         ))}
       </section>
     )
