@@ -67,6 +67,7 @@ if (src && src.startsWith(assetDomain)) {
     params.push('onerror=redirect')
     if (finalWidth) params.push(`width=${finalWidth}`)
     if (finalHeight) params.push(`height=${finalHeight}`)
+    if (finalWidth && finalHeight) params.push('fit=cover') // Force hard crop when both dimensions are provided
     if (format) params.push(`format=${format}`)
     if (quality) params.push(`quality=${quality}`)
 
@@ -86,10 +87,22 @@ if (src && src.startsWith(assetDomain)) {
       }
     }
 
+    // Calculate aspect ratio if doing a hard crop
+    const aspectRatio =
+      finalWidth && finalHeight ? finalWidth / finalHeight : null
+
     for (const w of validWidths) {
       const srcsetParams = []
       srcsetParams.push('onerror=redirect')
-      srcsetParams.push(`width=${w}`) // Omit height to retain aspect ratio automatically at the edge
+      srcsetParams.push(`width=${w}`)
+
+      // If a hard crop was requested, calculate the proportional height for the srcset width
+      if (aspectRatio) {
+        const h = Math.round(w / aspectRatio)
+        srcsetParams.push(`height=${h}`)
+        srcsetParams.push('fit=cover')
+      }
+
       if (format) srcsetParams.push(`format=${format}`)
       if (quality) srcsetParams.push(`quality=${quality}`)
 
@@ -111,7 +124,13 @@ if (src && src.startsWith(assetDomain)) {
   if (finalHeight) url.searchParams.set('h', finalHeight.toString())
   if (format && format !== 'auto') url.searchParams.set('fm', format)
   if (quality) url.searchParams.set('q', quality.toString())
-  url.searchParams.set('fit', 'max')
+
+  if (finalWidth && finalHeight) {
+    url.searchParams.set('fit', 'crop')
+  } else {
+    url.searchParams.set('fit', 'max')
+  }
+
   url.searchParams.set('auto', 'format')
   finalSrc = url.toString()
 
@@ -127,12 +146,24 @@ if (src && src.startsWith(assetDomain)) {
     }
   }
 
+  // Calculate aspect ratio if doing a hard crop
+  const aspectRatio =
+    finalWidth && finalHeight ? finalWidth / finalHeight : null
+
   for (const w of validWidths) {
     const srcsetUrl = new URL(src)
     srcsetUrl.searchParams.set('w', w.toString())
+
+    if (aspectRatio) {
+      const h = Math.round(w / aspectRatio)
+      srcsetUrl.searchParams.set('h', h.toString())
+      srcsetUrl.searchParams.set('fit', 'crop')
+    } else {
+      srcsetUrl.searchParams.set('fit', 'max')
+    }
+
     if (format && format !== 'auto') srcsetUrl.searchParams.set('fm', format)
     if (quality) srcsetUrl.searchParams.set('q', quality.toString())
-    srcsetUrl.searchParams.set('fit', 'max')
     srcsetUrl.searchParams.set('auto', 'format')
     srcsetArray.push(`${srcsetUrl.toString()} ${w}w`)
   }
