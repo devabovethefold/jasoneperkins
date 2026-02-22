@@ -1,11 +1,9 @@
-@reference 'tailwindcss';
-
 @utility gap-content {
-  @apply gap-[var(--gap-width)];
+  @apply gap-(--gap-width);
 }
 
 @utility py-content {
-  @apply py-[var(--spacing-content-block)];
+  @apply py-(--spacing-content-block);
 }
 
 @utility grid-cols-content-* {

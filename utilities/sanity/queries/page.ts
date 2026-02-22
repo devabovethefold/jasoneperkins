@@ -1,5 +1,5 @@
 import { fetchGraphQL } from '@sanity/services'
-import type { PageInterface as Page } from '@sanity/registry'
+import type { PageInterface as Page } from '../registry'
 
 export const page = `
   query GetPage($slug: String!) {

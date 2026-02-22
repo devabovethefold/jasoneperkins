@@ -78,7 +78,12 @@ const process: Section | undefined = content.find(
         <div class="half">
           {process?.images &&
             process?.images.map(img => (
-              <CustomImage image={img} inferSize class="w-full" />
+              <CustomImage
+                image={img}
+                width={450}
+                height={450}
+                class="w-full"
+              />
             ))}
         </div>
       </section>

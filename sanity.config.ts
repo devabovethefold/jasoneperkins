@@ -1,6 +1,6 @@
 import { defineConfig } from 'sanity'
 import { media } from 'sanity-plugin-media'
-import { schemaTypes } from '@sanity/registry'
+import { schemaTypes } from './utilities/sanity/registry'
 import { structureTool } from 'sanity/structure'
 
 const projectId =
