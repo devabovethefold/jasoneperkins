@@ -4,6 +4,7 @@ export interface Info {
   _type: 'Info'
   title: string
   subTitle?: string
+  images?: CustomImage[]
   slug: {
     _type: 'slug'
     current: string

@@ -1,0 +1,31 @@
+---
+// Layout
+import Layout from '@layouts/Common.astro'
+
+// Components
+import CustomImage from '@components/CustomImage.astro'
+
+// Sanity
+import {fetchPage} from '@sanity/queries/page'
+
+// Types
+import type {Page} from '@sanity/interfaces/page'
+import type {Info} from '@sanity/interfaces/info'
+import type {SEO} from '@sanity/interfaces/seo'
+
+// Logic
+const slug = Astro.url.pathname.split('/').pop() || 'hero'
+const page: Page = await fetchPage(slug)
+const {info, seo}: {info: Info; seo: SEO} = page as Page
+---
+
+<Layout {info} {seo}>
+  <header class="content">
+    <div class="half">
+      <h1>Hero</h1>
+    </div>
+    <div class="half">
+      <CustomImage image={info.images?.[0]} inferSize class="w-full" />
+    </div>
+  </header>
+</Layout>

@@ -10,6 +10,17 @@ export const page = `
         _type
         title
         subTitle
+        images {
+          _type
+          asset {
+            _id
+            url
+            metadata { lqip }
+          }
+          altText
+          caption
+          cdnUrl
+        }
         slug {
           _type
           current

@@ -33,14 +33,15 @@ export default defineType({
   preview: {
     select: {
       title: 'info.title',
-      slug: 'info.slug.current'
+      slug: 'info.slug.current',
+      images: 'images'
     },
     prepare(selection) {
-      const { title, slug } = selection
+      const { title, slug, images } = selection
       return {
         title: title || 'Untitled Page',
         subtitle: slug ? `/${slug}` : 'No slug',
-        media: '📄'
+        media: images?.[0] || '📄'
       }
     }
   }
