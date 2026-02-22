@@ -15,11 +15,11 @@ export const page = `
           asset {
             _id
             url
+            altText
             metadata { lqip }
           }
           altText
           caption
-          cdnUrl
         }
         slug {
           _type
@@ -40,11 +40,11 @@ export const page = `
             asset {
               _id
               url
+              altText
               metadata { lqip }
             }
             altText
             caption
-            cdnUrl
           }
           role
         }

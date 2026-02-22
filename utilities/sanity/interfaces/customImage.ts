@@ -3,13 +3,13 @@ export interface CustomImage {
   asset: {
     _id: string
     url?: string
+    altText?: string
     metadata: {
       lqip: string
     }
   }
   altText?: string
   caption?: string
-  cdnUrl?: string
   hotspot?: {
     x: number
     y: number

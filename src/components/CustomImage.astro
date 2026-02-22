@@ -5,6 +5,7 @@ export interface Props {
   image: CustomImageType
   width?: number | string
   height?: number | string
+  alt?: string | null
   inferSize?: boolean
   sizes?: string
   format?: 'auto' | 'webp' | 'avif' | 'jpeg' | 'png'
@@ -17,6 +18,7 @@ const {
   image,
   width,
   height,
+  alt: passedAlt,
   inferSize = false,
   sizes = '100vw',
   format = 'auto',
@@ -25,8 +27,11 @@ const {
   class: className
 } = Astro.props
 
-const src = image?.cdnUrl || image?.asset?.url || ''
-const alt = image?.altText || ''
+const src = image?.asset?.url || ''
+const alt =
+  passedAlt !== undefined && passedAlt !== null
+    ? passedAlt
+    : image?.altText || image?.asset?.altText || ''
 
 let finalWidth: number | undefined =
   typeof width === 'string' ? parseInt(width, 10) : width
@@ -91,6 +96,65 @@ if (src && src.startsWith(assetDomain)) {
 
   if (srcsetArray.length > 0) {
     customSrcset = srcsetArray.join(', ')
+  }
+} else if (src && src.startsWith('https://cdn.sanity.io')) {
+  // If the source is coming directly from Sanity CDN but missing a cdnUrl,
+  // we can manually reconstruct our Cloudflare R2 URL because the keys perfectly match.
+  // Example Sanity URL: https://cdn.sanity.io/images/bghrocg0/production/HASH-1000x1000-jpg
+  const urlParts = src.split('/')
+  const filename = urlParts[urlParts.length - 1] // e.g., HASH-1000x1000.jpg
+
+  if (filename) {
+    // Sanity edge case: sometimes urls don't have the file extension on them, let's make sure it does if possible
+    const key = filename
+      .replace('-', '.')
+      .replace('-jpg', '.jpg')
+      .replace('-jpeg', '.jpeg')
+      .replace('-png', '.png')
+      .replace('-webp', '.webp')
+      .replace('-avif', '.avif')
+      .replace('-svg', '.svg')
+
+    // Generate the main src pointing to Cloudflare Image Resizing
+    const params = []
+    params.push('onerror=redirect')
+    if (finalWidth) params.push(`width=${finalWidth}`)
+    if (finalHeight) params.push(`height=${finalHeight}`)
+    if (format) params.push(`format=${format}`)
+    if (quality) params.push(`quality=${quality}`)
+
+    finalSrc = `${assetDomain}/cdn-cgi/image/${params.join(',')}/${key}`
+
+    // Generate responsive srcset array
+    const defaultWidths = [320, 640, 768, 1024, 1280, 1536, 1920, 2560]
+    const srcsetArray = []
+
+    let validWidths = defaultWidths
+    if (finalWidth) {
+      validWidths = defaultWidths.filter(w => w <= finalWidth)
+      if (!validWidths.includes(finalWidth)) {
+        validWidths.push(finalWidth)
+      }
+    }
+
+    for (const w of validWidths) {
+      const srcsetParams = []
+      srcsetParams.push('onerror=redirect')
+      srcsetParams.push(`width=${w}`) // Omit height to retain aspect ratio
+      if (format) srcsetParams.push(`format=${format}`)
+      if (quality) srcsetParams.push(`quality=${quality}`)
+
+      srcsetArray.push(
+        `${assetDomain}/cdn-cgi/image/${srcsetParams.join(',')}/${key} ${w}w`
+      )
+    }
+
+    if (srcsetArray.length > 0) {
+      customSrcset = srcsetArray.join(', ')
+    }
+  } else {
+    // Absolute fallback if reconstruction fails
+    finalSrc = src
   }
 }
 ---
