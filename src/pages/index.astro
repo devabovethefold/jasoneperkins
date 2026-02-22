@@ -75,16 +75,21 @@ const process: Section | undefined = content.find(
           )}
           {process?.body && <PortableText value={process.body} />}
         </div>
-        <div class="half">
-          {process?.images &&
-            process?.images.map(img => (
-              <CustomImage
-                image={img}
-                width={450}
-                height={450}
-                class="w-full"
-              />
-            ))}
+        <div class="half grid grid-cols-[auto_auto] grid-rows-[auto_auto]">
+          {
+            <CustomImage
+              image={process?.images?.[0]}
+              width={450}
+              height={450}
+              class="col-[1/span_1] row-[1/span_1] w-full"
+            />
+            <CustomImage
+              image={process?.images?.[1]}
+              width={450}
+              height={450}
+              class="col-[2/span_1] row-[2/span_1] w-full"
+            />
+          }
         </div>
       </section>
     )

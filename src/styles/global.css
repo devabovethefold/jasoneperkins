@@ -1,9 +1,11 @@
 @import 'tailwindcss';
 
+@import './abstracts/fonts.css';
 @import './abstracts/palette.css';
 @import './abstracts/spacing.css';
 
 @import './base/content.css';
+@import './base/typography.css';
 
 @import './landmarks/sections.css';
 

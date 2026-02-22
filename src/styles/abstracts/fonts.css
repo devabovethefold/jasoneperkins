@@ -1,0 +1,19 @@
+@theme {
+  --font-sans:
+    'Poppins', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji',
+    'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  --font-sister: 'Love Ya Like A Sister', cursive;
+  --font-merriweather: 'Merriweather Variable', serif;
+  --font-scale: 1.1;
+
+  /* Fluid Typography Tokens */
+  --text-h1: clamp(2.25rem, 8vw, calc(1rem * pow(var(--font-scale), 13)));
+  --text-h2: clamp(1.85rem, 4vw, calc(1rem * pow(var(--font-scale), 5)));
+  --text-h3: clamp(1.5rem, 3vw, calc(1rem * pow(var(--font-scale), 4)));
+  --text-h4: clamp(1.25rem, 2vw, calc(1rem * pow(var(--font-scale), 3)));
+  --text-h5: clamp(1.1rem, 1.5vw, calc(1rem * pow(var(--font-scale), 2)));
+
+  /* Static/Small Steps */
+  --text-small: calc(1rem * pow(var(--font-scale), -1));
+  --text-tiny: calc(1rem * pow(var(--font-scale), -2));
+}
