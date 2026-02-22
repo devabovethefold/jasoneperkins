@@ -10,6 +10,7 @@ export interface CustomImage {
   }
   altText?: string
   caption?: string
+  cdnUrl?: string
   hotspot?: {
     x: number
     y: number

@@ -27,7 +27,7 @@ const {
   class: className
 } = Astro.props
 
-const src = image?.asset?.url || ''
+const src = image?.cdnUrl || image?.asset?.url || ''
 const alt =
   passedAlt !== undefined && passedAlt !== null
     ? passedAlt
@@ -98,63 +98,40 @@ if (src && src.startsWith(assetDomain)) {
     customSrcset = srcsetArray.join(', ')
   }
 } else if (src && src.startsWith('https://cdn.sanity.io')) {
-  // If the source is coming directly from Sanity CDN but missing a cdnUrl,
-  // we can manually reconstruct our Cloudflare R2 URL because the keys perfectly match.
-  // Example Sanity URL: https://cdn.sanity.io/images/bghrocg0/production/HASH-1000x1000-jpg
-  const urlParts = src.split('/')
-  const filename = urlParts[urlParts.length - 1] // e.g., HASH-1000x1000.jpg
+  // If the source is coming directly from Sanity CDN, use Sanity's image API parameters
+  const url = new URL(src)
+  if (finalWidth) url.searchParams.set('w', finalWidth.toString())
+  if (finalHeight) url.searchParams.set('h', finalHeight.toString())
+  if (format && format !== 'auto') url.searchParams.set('fm', format)
+  if (quality) url.searchParams.set('q', quality.toString())
+  url.searchParams.set('fit', 'max')
+  url.searchParams.set('auto', 'format')
+  finalSrc = url.toString()
 
-  if (filename) {
-    // Sanity edge case: sometimes urls don't have the file extension on them, let's make sure it does if possible
-    const key = filename
-      .replace('-', '.')
-      .replace('-jpg', '.jpg')
-      .replace('-jpeg', '.jpeg')
-      .replace('-png', '.png')
-      .replace('-webp', '.webp')
-      .replace('-avif', '.avif')
-      .replace('-svg', '.svg')
+  // Generate responsive srcset array
+  const defaultWidths = [320, 640, 768, 1024, 1280, 1536, 1920, 2560]
+  const srcsetArray = []
 
-    // Generate the main src pointing to Cloudflare Image Resizing
-    const params = []
-    params.push('onerror=redirect')
-    if (finalWidth) params.push(`width=${finalWidth}`)
-    if (finalHeight) params.push(`height=${finalHeight}`)
-    if (format) params.push(`format=${format}`)
-    if (quality) params.push(`quality=${quality}`)
-
-    finalSrc = `${assetDomain}/cdn-cgi/image/${params.join(',')}/${key}`
-
-    // Generate responsive srcset array
-    const defaultWidths = [320, 640, 768, 1024, 1280, 1536, 1920, 2560]
-    const srcsetArray = []
-
-    let validWidths = defaultWidths
-    if (finalWidth) {
-      validWidths = defaultWidths.filter(w => w <= finalWidth)
-      if (!validWidths.includes(finalWidth)) {
-        validWidths.push(finalWidth)
-      }
+  let validWidths = defaultWidths
+  if (finalWidth) {
+    validWidths = defaultWidths.filter(w => w <= finalWidth)
+    if (!validWidths.includes(finalWidth)) {
+      validWidths.push(finalWidth)
     }
+  }
 
-    for (const w of validWidths) {
-      const srcsetParams = []
-      srcsetParams.push('onerror=redirect')
-      srcsetParams.push(`width=${w}`) // Omit height to retain aspect ratio
-      if (format) srcsetParams.push(`format=${format}`)
-      if (quality) srcsetParams.push(`quality=${quality}`)
+  for (const w of validWidths) {
+    const srcsetUrl = new URL(src)
+    srcsetUrl.searchParams.set('w', w.toString())
+    if (format && format !== 'auto') srcsetUrl.searchParams.set('fm', format)
+    if (quality) srcsetUrl.searchParams.set('q', quality.toString())
+    srcsetUrl.searchParams.set('fit', 'max')
+    srcsetUrl.searchParams.set('auto', 'format')
+    srcsetArray.push(`${srcsetUrl.toString()} ${w}w`)
+  }
 
-      srcsetArray.push(
-        `${assetDomain}/cdn-cgi/image/${srcsetParams.join(',')}/${key} ${w}w`
-      )
-    }
-
-    if (srcsetArray.length > 0) {
-      customSrcset = srcsetArray.join(', ')
-    }
-  } else {
-    // Absolute fallback if reconstruction fails
-    finalSrc = src
+  if (srcsetArray.length > 0) {
+    customSrcset = srcsetArray.join(', ')
   }
 }
 ---

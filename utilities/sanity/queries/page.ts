@@ -20,6 +20,7 @@ export const page = `
           }
           altText
           caption
+          cdnUrl
         }
         slug {
           _type
@@ -45,6 +46,7 @@ export const page = `
             }
             altText
             caption
+            cdnUrl
           }
           role
         }

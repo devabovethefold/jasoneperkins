@@ -17,6 +17,12 @@ export default defineType({
       title: 'Caption',
       type: 'string',
       description: 'Optional: Add a caption to the image.'
+    }),
+    defineField({
+      name: 'cdnUrl',
+      title: 'CDN URL',
+      type: 'url',
+      description: 'Optional: Automatically generated CDN URL for the image.'
     })
   ]
 })
