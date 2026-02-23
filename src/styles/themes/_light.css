@@ -1,13 +1,13 @@
 :root,
 [data-theme='light'] {
   --bg-page: var(--neutral-50);
-  --bg-surface: oklch(1 0 0);
+  --bg-surface: oklch(1 0 none);
   --bg-surface-hover: var(--neutral-100);
 
   --text-heading: var(--neutral-900);
   --text-body: var(--neutral-700);
   --text-muted: var(--neutral-500);
-  --text-on-primary: oklch(1 0 0);
+  --text-on-primary: oklch(1 0 none);
   --text-link: var(--primary-600);
   --text-link-hover: var(--primary-700);
 

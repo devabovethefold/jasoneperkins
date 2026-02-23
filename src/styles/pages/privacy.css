@@ -1,0 +1,13 @@
+@reference "tailwindcss";
+
+section {
+  @apply py-8;
+
+  &:nth-of-type(2n + 1) {
+    @apply bg-(--bg-surface-hover);
+  }
+}
+
+body > main ul {
+  @apply ml-5 list-disc space-y-2;
+}

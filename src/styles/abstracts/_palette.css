@@ -15,7 +15,7 @@
   --primary-900: oklch(from var(--brand-seed) 0.22 c h);
   --primary-950: oklch(from var(--brand-seed) 0.15 c h);
 
-  --neutral-base: color-mix(in oklch, oklch(0.5 0 0), var(--brand-seed) 10%);
+  --neutral-base: color-mix(in oklch, oklch(0.5 0 none), var(--brand-seed) 10%);
   --success-base: color-mix(
     in oklch,
     oklch(0.65 0.15 130),
@@ -42,13 +42,13 @@
   --neutral-950: oklch(from var(--neutral-base) 0.08 c h);
 
   --bg-page: var(--neutral-50);
-  --bg-surface: oklch(1 0 0);
+  --bg-surface: oklch(1 0 none);
   --bg-surface-hover: var(--neutral-100);
 
   --text-heading: var(--neutral-900);
   --text-body: var(--neutral-700);
   --text-muted: var(--neutral-500);
-  --text-on-primary: oklch(1 0 0);
+  --text-on-primary: oklch(1 0 none);
   --text-link: var(--primary-600);
   --text-link-hover: var(--primary-700);
 

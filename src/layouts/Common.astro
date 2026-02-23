@@ -25,8 +25,13 @@ const {title = 'No Title'} = info
 <html lang="en-US">
   <Head {title} {seo} />
   <body id="container" x-data :data-theme="$store.theme.current">
+    <a
+      href="#maincontent"
+      class="focus:bg-surface focus:text-on-surface sr-only focus:not-sr-only focus:absolute focus:top-0 focus:left-0 focus:z-50 focus:rounded focus:p-4 focus:underline">
+      Skip to main content
+    </a>
     <Header />
-    <main>
+    <main id="maincontent">
       <Hero />
       <slot />
     </main>

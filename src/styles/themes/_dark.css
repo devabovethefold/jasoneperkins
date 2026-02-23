@@ -10,10 +10,10 @@
   --text-link: var(--primary-400);
   --text-link-hover: var(--primary-300);
 
-  --border-subtle: oklch(1 0 0 / 0.12);
-  --border-strong: oklch(1 0 0 / 0.2);
+  --border-subtle: oklch(1 0 none / 0.12);
+  --border-strong: oklch(1 0 none / 0.2);
 
-  --shadow-base: oklch(0.3 0 0 / 0.5);
+  --shadow-base: oklch(0.3 0 none / 0.5);
 
   --bg-success-subtle: oklch(from var(--success-base) l c h / 0.15);
   --bg-warning-subtle: oklch(from var(--warning-base) l c h / 0.15);

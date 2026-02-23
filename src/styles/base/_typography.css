@@ -52,12 +52,12 @@ h6 {
   @apply text-tiny font-bold tracking-widest uppercase;
 }
 
-:is(p, ul, ol):not(:last-child) {
+:is(p, ul, ol):not(:last-of-type) {
   @apply mb-6;
 }
 
-p:last-child,
-header > p:not(:last-child),
-hgroup > p:not(:last-child) {
+p:last-of-type,
+header > p:not(:last-of-type),
+hgroup > p:not(:last-of-type) {
   @apply mb-0;
 }
