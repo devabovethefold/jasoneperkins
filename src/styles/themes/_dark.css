@@ -1,0 +1,22 @@
+[data-theme='dark'] {
+  --bg-page: var(--neutral-950);
+  --bg-surface: var(--neutral-900);
+  --bg-surface-hover: var(--neutral-800);
+
+  --text-heading: var(--neutral-50);
+  --text-body: var(--neutral-300);
+  --text-muted: var(--neutral-400);
+  --text-on-primary: var(--neutral-950);
+  --text-link: var(--primary-400);
+  --text-link-hover: var(--primary-300);
+
+  --border-subtle: oklch(1 0 0 / 0.1);
+  --border-strong: oklch(1 0 0 / 0.2);
+
+  --shadow-base: oklch(0 0 0 / 0.5);
+
+  --bg-success-subtle: oklch(from var(--success-base) l c h / 0.15);
+  --bg-warning-subtle: oklch(from var(--warning-base) l c h / 0.15);
+  --bg-danger-subtle: oklch(from var(--danger-base) l c h / 0.15);
+  --bg-info-subtle: oklch(from var(--info-base) l c h / 0.15);
+}

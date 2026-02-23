@@ -1,4 +1,7 @@
 ---
+// Astro
+import {ClientRouter} from 'astro:transitions'
+
 interface Props {
   title: string
   seo: any
@@ -26,4 +29,15 @@ const {title, seo} = Astro.props
   <link rel="manifest" href="site.webmanifest" />
   <meta name="theme-color" content="#fafafa" />
   <meta name="generator" content={Astro.generator} />
+
+  <ClientRouter />
+  <script is:inline>
+    const theme =
+      JSON.parse(localStorage.getItem('_x_theme')) ||
+      (window.matchMedia('(prefers-color-scheme: dark)').matches
+        ? 'dark'
+        : 'light')
+    document.documentElement.setAttribute('data-theme', theme)
+  </script>
+  <script src="@utilities/astro/theme.js"></script>
 </head>

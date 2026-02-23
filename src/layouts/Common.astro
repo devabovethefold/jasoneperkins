@@ -7,7 +7,7 @@ import Footer from '@landmarks/Footer.astro'
 
 // Styles
 import '@styles/global.css'
-import '@styles/layouts/common.css'
+import '@styles/layouts/_common.css'
 
 // Types
 interface Props {
@@ -24,7 +24,7 @@ const {title = 'No Title'} = info
 
 <html lang="en-US">
   <Head {title} {seo} />
-  <body id="container">
+  <body id="container" x-data :data-theme="$store.theme.current">
     <Header />
     <main>
       <Hero />

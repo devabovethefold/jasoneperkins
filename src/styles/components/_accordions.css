@@ -1,0 +1,38 @@
+@reference "tailwindcss";
+
+:root {
+  interpolate-size: allow-keywords;
+}
+
+details {
+  @apply py-2;
+}
+
+details::details-content {
+  height: 0;
+  opacity: 0;
+  overflow: hidden;
+  content-visibility: hidden;
+
+  transition:
+    all 300ms ease,
+    content-visibility 300ms ease allow-discrete,
+    display 300ms ease allow-discrete;
+}
+details[open]::details-content {
+  height: auto;
+  opacity: 1;
+  content-visibility: visible;
+}
+
+summary {
+  @apply cursor-pointer rounded-md p-3 font-medium transition-colors outline-none focus-visible:ring-2;
+}
+
+summary:focus-visible {
+  --tw-ring-color: var(--primary-500);
+}
+
+details > div {
+  @apply text-body p-3 pt-1;
+}

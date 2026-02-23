@@ -1,9 +1,41 @@
+@reference "tailwindcss";
+
 @utility gap-content {
   @apply gap-(--gap-width);
 }
 
 @utility py-content {
   @apply py-(--spacing-content-block);
+}
+
+@utility content {
+  @apply gap-content grid-cols-content-1/2 grid;
+
+  & > * {
+    @apply col-[content];
+  }
+
+  @variant lg {
+    & > :nth-child(1 of .half) {
+      @apply col-end-[center];
+    }
+
+    & > :nth-child(2 of .half) {
+      @apply col-start-[center];
+    }
+
+    &.breakout > * {
+      @apply col-[breakout];
+    }
+
+    &.fullwidth > * {
+      @apply col-[fullwidth];
+    }
+
+    &.screen > * {
+      @apply col-[screen];
+    }
+  }
 }
 
 @utility grid-cols-content-* {
@@ -38,34 +70,4 @@
     [fullwidth-end]
     0px
     [screen-end];
-}
-
-@utility content {
-  @apply gap-content grid-cols-content-1/2 grid;
-
-  & > * {
-    @apply col-[content];
-  }
-
-  @variant lg {
-    & > :nth-child(1 of .half) {
-      @apply col-end-[center];
-    }
-
-    & > :nth-child(2 of .half) {
-      @apply col-start-[center];
-    }
-
-    &.breakout > * {
-      @apply col-[breakout];
-    }
-
-    &.fullwidth > * {
-      @apply col-[fullwidth];
-    }
-
-    &.screen > * {
-      @apply col-[screen];
-    }
-  }
 }

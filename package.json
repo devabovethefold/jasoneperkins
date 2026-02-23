@@ -9,10 +9,12 @@
     "astro": "astro"
   },
   "dependencies": {
+    "@alpinejs/persist": "^3.15.8",
     "@astrojs/alpinejs": "^0.4.9",
     "@astrojs/check": "^0.9.6",
     "@astrojs/cloudflare": "^12.6.12",
     "@astrojs/react": "^4.4.2",
+    "@fontsource-variable/inter": "^5.2.8",
     "@fontsource-variable/merriweather": "^5.2.6",
     "@fontsource/poppins": "^5.2.7",
     "@sanity/astro": "^3.2.11",

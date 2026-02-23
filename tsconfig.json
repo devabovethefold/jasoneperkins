@@ -18,7 +18,8 @@
       "@queries/*": ["./utilities/sanity/queries/*"],
       "@registry/*": ["./utilities/sanity/registry/*"],
       "@sanity/*": ["./utilities/sanity/*"],
-      "@styles/*": ["./src/styles/*"]
+      "@styles/*": ["./src/styles/*"],
+      "@utilities/*": ["./utilities/*"]
     }
   }
 }

@@ -1,6 +1,6 @@
 @reference "tailwindcss";
-@import '../abstracts/spacing.css';
-@import '../base/content.css';
+@import '../abstracts/_spacing.css';
+@import '../base/_content.css';
 
 section {
   @apply py-content content grid;

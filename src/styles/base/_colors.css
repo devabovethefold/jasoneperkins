@@ -1,0 +1,54 @@
+body {
+  background-color: var(--bg-page);
+  color: var(--text-body);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: var(--text-heading);
+}
+
+a {
+  color: var(--text-link);
+  text-decoration-line: underline;
+  text-underline-offset: 4px;
+  transition-property: color;
+  transition-duration: 200ms;
+
+  &:hover {
+    color: var(--text-link-hover);
+  }
+}
+
+.btn,
+button {
+  background-color: var(--primary-500);
+  color: var(--text-on-primary);
+  &:hover {
+    background-color: var(--primary-600);
+  }
+}
+
+details {
+  border-bottom-color: var(--border-subtle);
+
+  &[open] > summary {
+    color: var(--primary-600);
+  }
+}
+
+summary {
+  color: var(--text-heading);
+  &:hover {
+    background-color: var(--bg-surface-hover);
+  }
+
+  &::marker,
+  &::-webkit-details-marker {
+    color: var(--text-muted);
+  }
+}

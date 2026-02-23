@@ -1,0 +1,23 @@
+:root,
+[data-theme='light'] {
+  --bg-page: var(--neutral-50);
+  --bg-surface: oklch(1 0 0);
+  --bg-surface-hover: var(--neutral-100);
+
+  --text-heading: var(--neutral-900);
+  --text-body: var(--neutral-700);
+  --text-muted: var(--neutral-500);
+  --text-on-primary: oklch(1 0 0);
+  --text-link: var(--primary-600);
+  --text-link-hover: var(--primary-700);
+
+  --border-subtle: oklch(from var(--neutral-base) l c h / 0.15);
+  --border-strong: oklch(from var(--neutral-base) l c h / 0.3);
+
+  --shadow-base: oklch(from var(--neutral-base) 0.2 c h / 0.15);
+
+  --bg-success-subtle: oklch(from var(--success-base) l c h / 0.1);
+  --bg-warning-subtle: oklch(from var(--warning-base) l c h / 0.15);
+  --bg-danger-subtle: oklch(from var(--danger-base) l c h / 0.1);
+  --bg-info-subtle: oklch(from var(--info-base) l c h / 0.1);
+}

@@ -31,67 +31,123 @@ const process: Section | undefined = content.find(
 ---
 
 <Layout {info} {seo}>
-  <header>
-    <hgroup>
-      <h1>{info.title}</h1>
-      <p>{info.subTitle}</p>
-    </hgroup>
-  </header>
-  {
-    benefits && (
-      <section>
-        <div class="half">
-          {benefits?.images?.map((img, index) => (
-            <CustomImage
-              image={img}
-              width={450}
-              height={450}
-              lcp={index === 0}
-              class="w-full"
-            />
-          ))}
+  <section class="grid grid-cols-1 gap-6 md:grid-cols-2">
+    <div class="tile flex flex-col items-start p-6">
+      <h2 class="mb-2 text-2xl">Enrollment is Open</h2>
+      <p class="mb-6 flex-grow">
+        Secure your spot for the upcoming fall semester. Spaces are filling up
+        quickly!
+      </p>
+      <button class="btn-primary">Apply Now</button>
+    </div>
+
+    <div class="tile flex flex-col items-start p-6">
+      <h2 class="mb-2 text-2xl">Parent Portal</h2>
+      <p class="mb-6 flex-grow">
+        Access your child's daily reports, photos, and center announcements.
+      </p>
+      <button class="btn-primary">Log In</button>
+    </div>
+  </section>
+
+  <section class="space-y-4">
+    <h2 class="mb-4 text-2xl">Recent Updates</h2>
+
+    <div
+      class="bg-success-subtle border-success/20 flex items-start gap-4 rounded-lg border p-4">
+      <div class="text-success mt-1">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round">
+          <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline
+            points="22 4 12 14.01 9 11.01">
+          </polyline>
+        </svg>
+      </div>
+      <div>
+        <p class="text-heading font-semibold">Summer Camp Registration</p>
+        <p class="text-sm">
+          Schedules are now available in the portal. Registration opens next
+          Monday.
+        </p>
+      </div>
+    </div>
+
+    <div
+      class="bg-info-subtle border-info/20 flex items-start gap-4 rounded-lg border p-4">
+      <div class="text-info mt-1">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"></circle><line
+            x1="12"
+            y1="16"
+            x2="12"
+            y2="12">
+          </line><line x1="12" y1="8" x2="12.01" y2="8"></line>
+        </svg>
+      </div>
+      <div>
+        <p class="text-heading font-semibold">Upcoming Closure</p>
+        <p class="text-sm">
+          Reminder: The center will be closed this Friday for early childhood
+          education staff training.
+        </p>
+      </div>
+    </div>
+  </section>
+  <section>
+    <h2 class="text-2xl">Frequently Asked Questions</h2>
+
+    <div class="flex flex-col">
+      <details name="faq-accordion">
+        <summary>What are your operating hours?</summary>
+        <div>
+          The Early Childhood Learning Center is open Monday through Friday from
+          7:00 AM to 6:00 PM.
         </div>
-        <div class="half">
-          {benefits.title && (
-            <header>
-              <h2>{benefits.title}</h2>
-              <p>{benefits.subTitle}</p>
-            </header>
-          )}
-          {benefits.body && <PortableText value={benefits.body} />}
+      </details>
+
+      <details name="faq-accordion">
+        <summary>Are meals provided?</summary>
+        <div>
+          Yes, we provide a nutritious breakfast, hot lunch, and an afternoon
+          snack.
+
+          <p>
+            Lorem ipsum, dolor sit amet consectetur adipisicing elit. Iure eum
+            ab alias repudiandae laudantium ipsum! Nesciunt quae, consequuntur
+            magni unde provident illo corporis soluta nulla voluptatibus
+            deserunt a atque libero.
+          </p>
+          <p>
+            Expedita voluptatibus asperiores id adipisci quis quas tempora fuga
+            alias obcaecati, quibusdam iusto ipsam amet, nostrum temporibus
+            accusamus aliquam. Ratione, esse. Distinctio, maiores. Ad delectus,
+            provident rem tempore eius nam.
+          </p>
+          <p>
+            Nesciunt ducimus dicta cumque iure! Et cumque dolorum libero dolor,
+            non culpa voluptate nobis animi iure consequatur quas. Obcaecati
+            dicta saepe perspiciatis. Quia minus praesentium sit, repellat
+            facere error esse.
+          </p>
         </div>
-      </section>
-    )
-  }
-  {
-    process && (
-      <section class="breakout">
-        <div class="half">
-          {process.title && (
-            <header>
-              <h2>{process.title}</h2>
-              <p>{process.subTitle}</p>
-            </header>
-          )}
-          {process?.body && <PortableText value={process.body} />}
-        </div>
-        <div class="half grid grid-cols-[auto_auto] grid-rows-[auto_auto]">
-          {
-            <CustomImage
-              image={process?.images?.[0]}
-              width={450}
-              height={450}
-              class="col-[1/span_1] row-[1/span_1] w-full"
-            />
-            <CustomImage
-              image={process?.images?.[1]}
-              width={450}
-              height={450}
-              class="col-[2/span_1] row-[2/span_1] w-full"
-            />
-          }
-        </div>
-      </section>
-    )
-  }
+      </details>
+    </div>
+  </section>
 </Layout>

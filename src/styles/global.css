@@ -1,18 +1,21 @@
 @import 'tailwindcss';
 
-@import './abstracts/fonts.css';
-@import './abstracts/palette.css';
-@import './abstracts/spacing.css';
+@import './abstracts/_fonts.css';
+@import './abstracts/_palette.css';
+@import './abstracts/_spacing.css';
 
-@import './base/content.css';
-@import './base/typography.css';
+@import './themes/_light.css';
+@import './themes/_dark.css';
+@import './themes/_client.css';
 
-@import './landmarks/sections.css';
+@import './base/_colors.css';
+@import './base/_content.css';
+@import './base/_typography.css';
+@import './base/_transitions.css';
 
-@import './components/buttons.css';
-@import './components/images.css';
+@import './landmarks/_sections.css';
 
-a {
-  color: blue !important;
-  text-decoration: underline !important;
-}
+@import './components/_accordions.css';
+@import './components/_buttons.css';
+@import './components/_images.css';
+@import './components/_tiles.css';

@@ -1,0 +1,9 @@
+@reference "tailwindcss";
+
+.tile {
+  @apply rounded-lg border;
+  border-color: var(--border-subtle);
+  box-shadow:
+    0 4px 6px -1px var(--shadow-base),
+    0 2px 4px -2px var(--shadow-base);
+}

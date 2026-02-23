@@ -1,0 +1,59 @@
+/*
+  Specific view transition styles for the theme switcher's circle animation.
+  This ensures the default Astro crossfade animation doesn't run during a theme toggle.
+*/
+
+.theme-transition::view-transition-group(root) {
+  animation-duration: 500ms;
+}
+
+.theme-transition::view-transition-old(root),
+.theme-transition::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+  display: block;
+}
+
+/* 
+  When going dark, we shrink the old (light) root to reveal the new (dark) root underneath 
+*/
+.theme-transition[data-theme='dark']::view-transition-old(root) {
+  z-index: 2;
+  animation: circle-out 500ms ease-in-out forwards;
+}
+.theme-transition[data-theme='dark']::view-transition-new(root) {
+  z-index: 1;
+}
+
+/* 
+  When going light, we expand the new (light) root over the old (dark) root 
+*/
+.theme-transition[data-theme='light']::view-transition-old(root) {
+  z-index: 1;
+}
+.theme-transition[data-theme='light']::view-transition-new(root) {
+  z-index: 2;
+  animation: circle-in 500ms ease-in-out forwards;
+}
+
+@keyframes circle-in {
+  from {
+    clip-path: circle(0px at var(--theme-x, 50%) var(--theme-y, 50%));
+  }
+  to {
+    clip-path: circle(
+      var(--theme-radius, 150vw) at var(--theme-x, 50%) var(--theme-y, 50%)
+    );
+  }
+}
+
+@keyframes circle-out {
+  from {
+    clip-path: circle(
+      var(--theme-radius, 150vw) at var(--theme-x, 50%) var(--theme-y, 50%)
+    );
+  }
+  to {
+    clip-path: circle(0px at var(--theme-x, 50%) var(--theme-y, 50%));
+  }
+}

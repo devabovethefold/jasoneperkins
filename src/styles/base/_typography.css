@@ -1,5 +1,17 @@
 @reference "tailwindcss";
 
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/merriweather';
+@import '@fontsource/poppins';
+
+.font-sans {
+  font-family: var(--font-sans);
+}
+
+.font-sister {
+  font-family: var(--font-sister);
+}
+
 body {
   @apply leading-relaxed;
 }
@@ -48,12 +60,4 @@ p:last-child,
 header > p:not(:last-child),
 hgroup > p:not(:last-child) {
   @apply mb-0;
-}
-
-.font-sans {
-  font-family: var(--font-sans);
-}
-
-.font-sister {
-  font-family: var(--font-sister);
 }

@@ -3,7 +3,12 @@
 ---
 
 <header>
-  <nav>
+  <address class="content">
+    <div class="flex justify-end py-2">
+      <button @click="$store.theme.toggle($event)">Toggle Theme</button>
+    </div>
+  </address>
+  <nav class="content">
     <ul class="flex gap-4">
       <li><a href="/">Home</a></li>
       <li><a href="/about">About</a></li>
