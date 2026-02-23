@@ -12,13 +12,19 @@ import navigation from '@data/navigation.json'
         aria-live="polite"
         :aria-label="$store.theme.current"
         @click="$store.theme.toggle($event)"
-        class="text-2xl">
-        <span x-show="$store.theme.current === 'dark'" style="display: none;">
-          <Icon name="line-md:sunny-outline-to-moon-loop-transition" />
-        </span>
-        <span x-show="$store.theme.current === 'light'" style="display: none;">
-          <Icon name="line-md:moon-to-sunny-outline-loop-transition" />
-        </span>
+        class="btn btn-transparent btn-0 text-2xl">
+        <Icon
+          name="line-md:sunny-outline-to-moon-loop-transition"
+          x-show="$store.theme.current === 'dark'"
+          class="text-neutral-300"
+          style="display: none;"
+        />
+        <Icon
+          name="line-md:moon-to-sunny-outline-loop-transition"
+          x-show="$store.theme.current === 'light'"
+          class="text-neutral-700"
+          style="display: none;"
+        />
       </button>
     </div>
   </address>

@@ -8,6 +8,8 @@ import sanity from '@sanity/astro'
 import react from '@astrojs/react'
 import tailwindcss from '@tailwindcss/vite'
 
+import icon from 'astro-icon'
+
 const {
   PUBLIC_SANITY_PROJECT_ID = 'bghrocg0',
   PUBLIC_SANITY_DATASET = 'production'
@@ -43,7 +45,8 @@ export default defineConfig({
       studioBasePath: '/studio'
     }),
     react(),
-    alpinejs()
+    alpinejs(),
+    icon()
   ],
   output: 'server',
   vite: {
