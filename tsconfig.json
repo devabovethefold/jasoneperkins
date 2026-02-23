@@ -8,6 +8,7 @@
       "@components/*": ["./src/components/*"],
       "@constants/*": ["./utilities/sanity/constants/*"],
       "@content/*": ["./src/content/*"],
+      "@data/*": ["./src/data/*"],
       "@documents/*": ["./utilities/sanity/documents/*"],
       "@images/*": ["./src/assets/images/*"],
       "@interfaces/*": ["./utilities/sanity/interfaces/*"],

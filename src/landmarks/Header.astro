@@ -1,18 +1,24 @@
 ---
-
+import navigation from '@data/navigation.json'
 ---
 
-<header>
+<header class="sticky top-0">
   <address class="content">
     <div class="flex justify-end py-2">
-      <button @click="$store.theme.toggle($event)">Toggle Theme</button>
+      <button type="button" @click="$store.theme.toggle($event)">
+        Toggle Theme
+      </button>
     </div>
   </address>
-  <nav class="content">
+  <nav aria-label="Main" class="content">
     <ul class="flex gap-4">
-      <li><a href="/">Home</a></li>
-      <li><a href="/about">About</a></li>
-      <li><a href="/contact">Contact</a></li>
+      {
+        navigation.main.map(item => (
+          <li>
+            <a href={item.url}>{item.title}</a>
+          </li>
+        ))
+      }
     </ul>
   </nav>
 </header>
