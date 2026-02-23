@@ -33,6 +33,73 @@
   );
 }
 
+/* 
+  Scroll-driven animations Utilities 
+  Based on CSS Scroll-Driven Animations spec length and keyword ranges.
+*/
+
+/* Scroll Timeline Name */
+@utility scroll-timeline-* {
+  scroll-timeline-name: --value([*]);
+}
+
+/* View Timeline Name */
+@utility view-timeline-* {
+  view-timeline-name: --value([*]);
+}
+
+/* Scroll Timeline Axis Options */
+@utility scroll-timeline-axis-* {
+  scroll-timeline-axis: --value('block', 'inline', 'y', 'x');
+}
+
+/* View Timeline Axis Options */
+@utility view-timeline-axis-* {
+  view-timeline-axis: --value('block', 'inline', 'y', 'x');
+}
+
+/* Animation Range: Full keywords */
+@utility animate-range-* {
+  animation-range: --value(
+    'normal',
+    'cover',
+    'contain',
+    'entry',
+    'exit',
+    'entry-crossing',
+    'exit-crossing'
+  );
+}
+
+/* Animation Range Start/End for custom overlaps */
+@utility animate-range-start-* {
+  animation-range-start: --value(
+    'normal',
+    'cover',
+    'contain',
+    'entry',
+    'exit',
+    'entry-crossing',
+    'exit-crossing',
+    /* Allow percentages and lengths */ [percentage],
+    [length]
+  );
+}
+
+@utility animate-range-end-* {
+  animation-range-end: --value(
+    'normal',
+    'cover',
+    'contain',
+    'entry',
+    'exit',
+    'entry-crossing',
+    'exit-crossing',
+    /* Allow percentages and lengths */ [percentage],
+    [length]
+  );
+}
+
 @utility add-shadow {
   animation-name: add-shadow;
 }
