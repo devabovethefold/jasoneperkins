@@ -1,0 +1,47 @@
+@reference "tailwindcss";
+
+@utility animate-scroll {
+  animation-timeline: scroll();
+  animation-duration: 1ms;
+}
+
+@utility animate-scroll-* {
+  animation-timeline: scroll(--value('x', 'y'));
+}
+
+@utility animate-both {
+  animation-timeline: both;
+}
+
+@utility animate-view {
+  animation-timeline: view();
+}
+
+@utility animate-view-* {
+  animation-timeline: view(
+    --value(
+      'y',
+      'x',
+      'inline',
+      'block',
+      'nearest',
+      'entry',
+      'exit',
+      'entry-crossing',
+      'exit-crossing'
+    )
+  );
+}
+
+@utility add-shadow {
+  animation-name: add-shadow;
+}
+
+@keyframes add-shadow {
+  from {
+    box-shadow: none;
+  }
+  to {
+    box-shadow: 0 5px 5px -3px rgba(0, 0, 0, 0.1);
+  }
+}
