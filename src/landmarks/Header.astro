@@ -1,12 +1,24 @@
 ---
+import {Icon} from 'astro-icon/components'
 import navigation from '@data/navigation.json'
 ---
 
 <header class="sticky top-0">
   <address class="content">
     <div class="flex justify-end py-2">
-      <button type="button" @click="$store.theme.toggle($event)">
-        Toggle Theme
+      <button
+        type="button"
+        title="Toggles light & dark"
+        aria-live="polite"
+        :aria-label="$store.theme.current"
+        @click="$store.theme.toggle($event)"
+        class="text-2xl">
+        <span x-show="$store.theme.current === 'dark'" style="display: none;">
+          <Icon name="line-md:sunny-outline-to-moon-loop-transition" />
+        </span>
+        <span x-show="$store.theme.current === 'light'" style="display: none;">
+          <Icon name="line-md:moon-to-sunny-outline-loop-transition" />
+        </span>
       </button>
     </div>
   </address>
