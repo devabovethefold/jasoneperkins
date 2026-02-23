@@ -30,9 +30,9 @@ summary {
 }
 
 summary:focus-visible {
-  --tw-ring-color: var(--primary-500);
+  --tw-ring-color: var(--color-primary-500);
 }
 
 details > div {
-  @apply text-body p-3 pt-1;
+  @apply text-content p-3 pt-1;
 }

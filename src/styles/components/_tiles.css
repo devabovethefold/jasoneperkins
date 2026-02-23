@@ -2,8 +2,8 @@
 
 .tile {
   @apply rounded-lg border;
-  border-color: var(--border-subtle);
+  border-color: var(--color-border-subtle);
   box-shadow:
-    0 4px 6px -1px var(--shadow-base),
-    0 2px 4px -2px var(--shadow-base);
+    0 4px 6px -1px var(--color-shadow-base),
+    0 2px 4px -2px var(--color-shadow-base);
 }

@@ -1,23 +1,23 @@
 :root,
 [data-theme='light'] {
-  --bg-page: var(--neutral-50);
-  --bg-surface: oklch(1 0 none);
-  --bg-surface-hover: var(--neutral-100);
+  --color-page: var(--color-neutral-50);
+  --color-surface: oklch(1 0 none);
+  --color-surface-hover: var(--color-neutral-100);
 
-  --text-heading: var(--neutral-900);
-  --text-body: var(--neutral-700);
-  --text-muted: var(--neutral-500);
-  --text-on-primary: oklch(1 0 none);
-  --text-link: var(--primary-600);
-  --text-link-hover: var(--primary-700);
+  --color-heading: var(--color-neutral-900);
+  --color-content: var(--color-neutral-700);
+  --color-muted: var(--color-neutral-500);
+  --color-on-primary: oklch(1 0 none);
+  --color-link: var(--color-primary-600);
+  --color-link-hover: var(--color-primary-700);
 
-  --border-subtle: oklch(from var(--neutral-base) l c h / 0.15);
-  --border-strong: oklch(from var(--neutral-base) l c h / 0.3);
+  --color-border-subtle: oklch(from var(--color-neutral-base) l c h / 0.15);
+  --color-border-strong: oklch(from var(--color-neutral-base) l c h / 0.3);
 
-  --shadow-base: oklch(from var(--neutral-base) 0.2 c h / 0.15);
+  --color-shadow-base: oklch(from var(--color-neutral-base) 0.2 c h / 0.15);
 
-  --bg-success-subtle: oklch(from var(--success-base) l c h / 0.1);
-  --bg-warning-subtle: oklch(from var(--warning-base) l c h / 0.15);
-  --bg-danger-subtle: oklch(from var(--danger-base) l c h / 0.1);
-  --bg-info-subtle: oklch(from var(--info-base) l c h / 0.1);
+  --color-success-subtle: oklch(from var(--color-success-base) l c h / 0.1);
+  --color-warning-subtle: oklch(from var(--color-warning-base) l c h / 0.15);
+  --color-danger-subtle: oklch(from var(--color-danger-base) l c h / 0.1);
+  --color-info-subtle: oklch(from var(--color-info-base) l c h / 0.1);
 }
