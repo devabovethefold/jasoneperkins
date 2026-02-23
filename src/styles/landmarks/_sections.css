@@ -3,5 +3,5 @@
 @import '../base/_content.css';
 
 section {
-  @apply py-content content grid;
+  @apply py-content content grid justify-start;
 }
