@@ -9,7 +9,7 @@
 }
 
 @utility content {
-  @apply gap-content grid-cols-content-1/2 grid;
+  @apply gap-content grid-cols-content-1/2;
 
   & > * {
     @apply col-[content];
@@ -52,6 +52,7 @@
   --number-right: min(calc(var(--number) * 0.25rem), var(--content-width));
   --number-left: calc(var(--content-width) - var(--number-right));
 
+  display: grid;
   grid-template-columns:
     [screen-start]
     0px
