@@ -72,7 +72,7 @@
 }
 
 /* Animation Range Start/End for custom overlaps */
-@utility animate-range-start-* {
+@utility animate-start-* {
   animation-range-start: --value(
     'normal',
     'cover',
@@ -86,7 +86,7 @@
   );
 }
 
-@utility animate-range-end-* {
+@utility animate-end-* {
   animation-range-end: --value(
     'normal',
     'cover',

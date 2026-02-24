@@ -1,7 +1,7 @@
 import { defineType, defineField, type Rule } from 'sanity'
 
 export default defineType({
-  name: 'Identity',
+  name: 'identity',
   title: 'Identity / Contact Info',
   type: 'document',
   groups: [
@@ -18,9 +18,21 @@ export default defineType({
       initialValue: 'Early Childhood Learning Center'
     }),
     defineField({
+      name: 'shortName',
+      title: 'Short Name (PWA / Mobile App Title)',
+      description:
+        'Used when users save your site to their phone home screen. Keep under 12 characters.',
+      type: 'string',
+      group: 'identity',
+      validation: (Rule) =>
+        Rule.max(12).warning(
+          'Short names longer than 12 characters may be truncated on iOS.'
+        )
+    }),
+    defineField({
       name: 'logo',
       title: 'Organization Logo',
-      type: 'CustomImage',
+      type: 'customImage',
       group: 'identity'
     }),
     defineField({
@@ -54,72 +66,29 @@ export default defineType({
       group: 'contact',
       description:
         'Granular business hours for Schema.org LocalBusiness indexing.',
-      of: [
-        defineField({
-          name: 'hoursPattern',
-          type: 'object',
-          fields: [
-            defineField({
-              name: 'days',
-              title: 'Days of the Week',
-              type: 'array',
-              of: [{ type: 'string' }],
-              options: {
-                list: [
-                  { title: 'Monday', value: 'Monday' },
-                  { title: 'Tuesday', value: 'Tuesday' },
-                  { title: 'Wednesday', value: 'Wednesday' },
-                  { title: 'Thursday', value: 'Thursday' },
-                  { title: 'Friday', value: 'Friday' },
-                  { title: 'Saturday', value: 'Saturday' },
-                  { title: 'Sunday', value: 'Sunday' }
-                ]
-              },
-              validation: (Rule) => Rule.required()
-            }),
-            defineField({
-              name: 'opens',
-              title: 'Opening Time',
-              type: 'string',
-              description: 'Format: HH:MM (e.g. 08:00)',
-              validation: (Rule) =>
-                Rule.required().regex(/^([01]\d|2[0-3]):([0-5]\d)$/, {
-                  name: 'HH:MM Format'
-                })
-            }),
-            defineField({
-              name: 'closes',
-              title: 'Closing Time',
-              type: 'string',
-              description: 'Format: HH:MM (e.g. 17:30)',
-              validation: (Rule) =>
-                Rule.required().regex(/^([01]\d|2[0-3]):([0-5]\d)$/, {
-                  name: 'HH:MM Format'
-                })
-            })
-          ],
-          preview: {
-            select: {
-              days: 'days',
-              opens: 'opens',
-              closes: 'closes'
-            },
-            prepare(selection) {
-              const { days, opens, closes } = selection
-              return {
-                title: `${days?.join(', ') || 'Select days'}`,
-                subtitle: `${opens || '??'} to ${closes || '??'}`
-              }
-            }
-          }
-        })
-      ]
+      of: [{ type: 'hours' }]
     }),
     defineField({
       name: 'socials',
       title: 'Socials',
       type: 'socials',
       group: 'socials'
+    }),
+    defineField({
+      name: 'areaServed',
+      title: 'Primary Service Area',
+      type: 'array',
+      group: 'identity',
+      of: [{ type: 'string' }],
+      description:
+        'The main region(s) this business serves (e.g., "Northwest Arkansas").'
+    }),
+    defineField({
+      name: 'priceRange',
+      title: 'Business Price Range',
+      type: 'string',
+      group: 'identity',
+      description: 'e.g., $$, or "Budget-friendly".'
     })
   ]
 })

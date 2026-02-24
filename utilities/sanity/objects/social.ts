@@ -5,11 +5,25 @@ export default defineType({
   title: 'Socials',
   type: 'object',
   fields: [
-    (defineField({
+    defineField({
+      name: 'bluesky',
+      type: 'url',
+      title: 'BlueSky'
+    }),
+    defineField({
       name: 'facebook',
       type: 'url',
-      title: 'Facebook',
-      group: 'socials'
+      title: 'Facebook'
+    }),
+    defineField({
+      name: 'github',
+      type: 'url',
+      title: 'GitHub'
+    }),
+    defineField({
+      name: 'googleMaps',
+      type: 'url',
+      title: 'Google Business Profile (Maps URL)'
     }),
     defineField({
       name: 'instagram',
@@ -17,19 +31,19 @@ export default defineType({
       title: 'Instagram'
     }),
     defineField({
-      name: 'twitter',
-      type: 'url',
-      title: 'Twitter'
-    }),
-    defineField({
       name: 'linkedin',
       type: 'url',
       title: 'LinkedIn'
     }),
     defineField({
-      name: 'youtube',
+      name: 'pinterest',
       type: 'url',
-      title: 'YouTube'
+      title: 'Pinterest'
+    }),
+    defineField({
+      name: 'threads',
+      type: 'url',
+      title: 'Threads'
     }),
     defineField({
       name: 'tiktok',
@@ -37,9 +51,14 @@ export default defineType({
       title: 'TikTok'
     }),
     defineField({
-      name: 'pinterest',
+      name: 'twitter',
       type: 'url',
-      title: 'Pinterest'
-    }))
+      title: 'Twitter / X'
+    }),
+    defineField({
+      name: 'youtube',
+      type: 'url',
+      title: 'YouTube'
+    })
   ]
 })

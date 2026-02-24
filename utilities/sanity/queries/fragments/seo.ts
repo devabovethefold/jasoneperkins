@@ -13,16 +13,61 @@ export const seoFragment = `
     datePublished
     reviewRating
 
-    email
-    telephone
-    jobTitle
-
-    address {
-      streetAddress
-      addressLocality
-      addressRegion
-      postalCode
-      addressCountry
+    pageEntities {
+      ... on SeoPerson {
+        _type
+        name
+        jobTitle
+        description
+        image {
+          asset {
+            url
+          }
+        }
+        sameAs
+        knowsAbout
+        worksFor
+        awards
+      }
+      ... on SeoService {
+        _type
+        name
+        description
+        priceRange
+        image {
+          asset {
+            url
+          }
+        }
+        serviceType
+        areaServed
+        aggregateRating {
+          ratingValue
+          reviewCount
+        }
+      }
+      ... on SeoLocation {
+        _type
+        name
+        telephone
+        address {
+          streetAddress
+          addressLocality
+          addressRegion
+          postalCode
+          addressCountry
+        }
+        geoCoordinates {
+          latitude
+          longitude
+        }
+        officeHours {
+          days
+          opens
+          closes
+        }
+        areaServed
+      }
     }
 
     price

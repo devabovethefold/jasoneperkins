@@ -9,21 +9,27 @@ import Footer from '@landmarks/Footer.astro'
 import '@styles/global.css'
 import '@styles/layouts/_common.css'
 
+// Utilities
+import {fetchIdentity} from '@utilities/sanity/queries/identity'
+
 // Types
+import type {Identity} from '@utilities/sanity/interfaces/identity'
+import type {Info} from '@utilities/sanity/interfaces/info'
+import type {SEO} from '@utilities/sanity/interfaces/seo'
+
 interface Props {
-  info: {
-    title: string
-  }
-  seo: any
+  identity: Identity
+  info: Info
+  seo: SEO
 }
 
 // Props
+const identity = await fetchIdentity()
 const {info, seo} = Astro.props
-const {title = 'No Title'} = info
 ---
 
 <html lang="en-US">
-  <Head {title} {seo} />
+  <Head {identity} {info} {seo} />
   <body id="container" x-data :data-theme="$store.theme.current">
     <a
       href="#maincontent"

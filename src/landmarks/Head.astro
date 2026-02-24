@@ -8,22 +8,35 @@ import SchemaOrg from '@components/SchemaOrg.astro'
 // Utilities
 import {generateSchema} from '@utilities/astro/schemaFactory'
 
+// Types
+import type {Identity} from '@utilities/sanity/interfaces/identity'
+import type {Info} from '@utilities/sanity/interfaces/info'
+import type {SEO} from '@utilities/sanity/interfaces/seo'
+
 interface Props {
-  title: string
-  seo: any
+  identity: Identity
+  info: Info
+  seo: SEO
 }
 
-const {title, seo} = Astro.props
-const schema = seo ? generateSchema(seo) : undefined
+const {identity, info, seo} = Astro.props
+const schema = seo ? generateSchema(seo, identity) : undefined
+
+const fallbackImage = info?.images?.[0] || identity?.logo
+const ogImageSrc = fallbackImage?.cdnUrl || fallbackImage?.asset?.url || ''
+const ogImageAlt = fallbackImage?.altText || fallbackImage?.asset?.altText || ''
 ---
 
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>{title}</title>
+  <title>{info?.title}</title>
   <meta name="description" content={seo?.metaDescription || ''} />
+  {identity?.name && <meta name="author" content={identity.name} />}
 
-  <meta property="og:title" content={seo?.metaTitle || title} />
+  <meta property="og:site_name" content={identity?.name || ''} />
+  <meta property="og:title" content={seo?.metaTitle || info?.title} />
+  <meta property="og:description" content={seo?.metaDescription || ''} />
   <meta
     property="og:type"
     content={seo?.schemaType === 'Article' || seo?.schemaType === 'BlogPosting'
@@ -31,17 +44,33 @@ const schema = seo ? generateSchema(seo) : undefined
       : 'website'}
   />
   <meta property="og:url" content={seo?.canonicalUrl || ''} />
-  <meta property="og:image" content="" />
-  <meta property="og:image:alt" content="" />
+  <meta property="og:image" content={ogImageSrc} />
+  <meta property="og:image:alt" content={ogImageAlt} />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={seo?.metaTitle || info?.title} />
+  <meta name="twitter:description" content={seo?.metaDescription || ''} />
+  <meta name="twitter:image" content={ogImageSrc} />
 
   <link rel="icon" href="/favicon.ico" sizes="any" />
   <link rel="icon" href="/icon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="icon.png" />
 
-  {seo?.canonicalUrl && <link rel="canonical" href={seo.canonicalUrl} />}
-
-  <link rel="manifest" href="site.webmanifest" />
-  <meta name="theme-color" content="#fafafa" />
+  <link rel="manifest" href="/manifest.json" />
+  <meta
+    name="theme-color"
+    content="#fafafa"
+    media="(prefers-color-scheme: light)"
+  />
+  <meta
+    name="theme-color"
+    content="#121212"
+    media="(prefers-color-scheme: dark)"
+  />
+  <meta
+    name="apple-mobile-web-app-title"
+    content={identity?.shortName || identity?.name || info?.title}
+  />
   <meta name="generator" content={Astro.generator} />
 
   {seo?.noIndex && <meta name="robots" content="noindex" />}

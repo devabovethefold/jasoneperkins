@@ -4,6 +4,7 @@ import type { Socials } from '@interfaces/social'
 export interface Identity {
   _type: 'Identity'
   name: string
+  shortName?: string
   logo: CustomImage
   email: string
   phone: string
@@ -14,4 +15,6 @@ export interface Identity {
     closes?: string
   }[]
   socials: Socials
+  areaServed?: string[]
+  priceRange?: string
 }

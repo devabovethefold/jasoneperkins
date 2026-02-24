@@ -13,17 +13,45 @@ export interface SEO {
   datePublished?: string
   reviewRating?: number
 
-  // Business, Person & Location Info
-  email?: string
-  telephone?: string
-  jobTitle?: string
-  address?: {
-    streetAddress?: string
-    addressLocality?: string
-    addressRegion?: string
-    postalCode?: string
-    addressCountry?: string
-  }
+  // Page Entities (Graph JSON-LD)
+  pageEntities?: Array<
+    | {
+        _type: 'seoPerson'
+        name: string
+        jobTitle?: string
+        description?: string
+        image?: { asset: { url: string } }
+        sameAs?: string[]
+        knowsAbout?: string[]
+        worksFor?: string
+        awards?: string[]
+      }
+    | {
+        _type: 'seoService'
+        name: string
+        description?: string
+        priceRange?: string
+        image?: { asset: { url: string } }
+        serviceType?: string
+        areaServed?: string[]
+        aggregateRating?: { ratingValue: number; reviewCount: number }
+      }
+    | {
+        _type: 'seoLocation'
+        name: string
+        telephone?: string
+        address?: {
+          streetAddress?: string
+          addressLocality?: string
+          addressRegion?: string
+          postalCode?: string
+          addressCountry?: string
+        }
+        geoCoordinates?: { latitude: number; longitude: number }
+        officeHours?: { days: string[]; opens: string; closes: string }[]
+        areaServed?: string[]
+      }
+  >
 
   // Product, Job & Offer Info
   price?: number

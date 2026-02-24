@@ -6,7 +6,11 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "deploy:sanity": "sanity graphql deploy && sanity deploy",
+    "deploy:cloudflare": "npm run build && wrangler deploy",
+    "git:deploy": "git add . && git commit -m \"update\" && git push",
+    "shipit": "npm run git:deploy && npm run deploy:sanity && npm run deploy:cloudflare"
   },
   "dependencies": {
     "@alpinejs/persist": "^3.15.8",
@@ -33,7 +37,7 @@
     "react": "^19.2.4",
     "react-dom": "^19.2.4",
     "react-is": "^19.2.4",
-    "sanity": "^5.11.0",
+    "sanity": "5.11.0",
     "sanity-plugin-media": "^4.1.1",
     "schema-dts": "^1.1.5",
     "styled-components": "^6.3.9",

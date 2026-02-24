@@ -126,11 +126,13 @@ export default defineType({
           { title: 'Organization', value: 'Organization' },
           { title: 'Person', value: 'Person' },
           { title: 'Podcast Episode', value: 'PodcastEpisode' },
+          { title: 'Preschool', value: 'Preschool' },
           { title: 'Product', value: 'Product' },
           { title: 'Profile Page', value: 'ProfilePage' },
           { title: 'Q&A Page', value: 'QAPage' },
           { title: 'Recipe', value: 'Recipe' },
           { title: 'Restaurant', value: 'Restaurant' },
+          { title: 'School', value: 'School' },
           { title: 'Service', value: 'Service' },
           { title: 'Site Navigation Element', value: 'SiteNavigationElement' },
           { title: 'Software Application', value: 'SoftwareApplication' },
@@ -208,72 +210,22 @@ export default defineType({
     // BUSINESS, PERSON & LOCATION
     // ==========================================
     defineField({
-      name: 'email',
-      title: 'Email Address',
-      type: 'string',
+      name: 'pageEntities',
+      title: 'Entities on Page',
+      description:
+        'Link the People, Services, or Locations that this page is about to generate rich Graph SEO.',
+      type: 'array',
       group: 'schema',
       fieldset: 'schemaBusiness',
-      hidden: ({ parent }) =>
-        !['Organization', 'LocalBusiness', 'Person', 'Restaurant'].includes(
-          parent?.schemaType
-        )
-    }),
-    defineField({
-      name: 'telephone',
-      title: 'Telephone',
-      type: 'string',
-      group: 'schema',
-      fieldset: 'schemaBusiness',
-      hidden: ({ parent }) =>
-        !['Organization', 'LocalBusiness', 'Person', 'Restaurant'].includes(
-          parent?.schemaType
-        )
-    }),
-    defineField({
-      name: 'jobTitle',
-      title: 'Job Title',
-      type: 'string',
-      group: 'schema',
-      fieldset: 'schemaBusiness',
-      hidden: ({ parent }) => parent?.schemaType !== 'Person'
-    }),
-    defineField({
-      name: 'address',
-      title: 'Address',
-      type: 'object',
-      group: 'schema',
-      fieldset: 'schemaBusiness',
-      hidden: ({ parent }) =>
-        ![
-          'Organization',
-          'LocalBusiness',
-          'Person',
-          'Restaurant',
-          'Event',
-          'JobPosting'
-        ].includes(parent?.schemaType),
-      fields: [
-        defineField({
-          name: 'streetAddress',
-          type: 'string',
-          title: 'Street Address'
-        }),
-        defineField({ name: 'addressLocality', type: 'string', title: 'City' }),
-        defineField({
-          name: 'addressRegion',
-          type: 'string',
-          title: 'State / Region'
-        }),
-        defineField({
-          name: 'postalCode',
-          type: 'string',
-          title: 'Postal Code'
-        }),
-        defineField({
-          name: 'addressCountry',
-          type: 'string',
-          title: 'Country (e.g., US)'
-        })
+      of: [
+        {
+          type: 'reference',
+          to: [
+            { type: 'seoPerson' },
+            { type: 'seoService' },
+            { type: 'seoLocation' }
+          ]
+        }
       ]
     }),
 
@@ -404,16 +356,7 @@ export default defineType({
       group: 'schema',
       fieldset: 'schemaLists',
       hidden: ({ parent }) => parent?.schemaType !== 'BreadcrumbList',
-      of: [
-        defineField({
-          name: 'breadcrumbItem',
-          type: 'object',
-          fields: [
-            defineField({ name: 'name', title: 'Link Text', type: 'string' }),
-            defineField({ name: 'item', title: 'URL', type: 'url' })
-          ]
-        })
-      ]
+      of: [{ type: 'breadcrumbItem' }]
     }),
 
     // FAQ Page
@@ -424,20 +367,7 @@ export default defineType({
       group: 'schema',
       fieldset: 'schemaLists',
       hidden: ({ parent }) => parent?.schemaType !== 'FAQPage',
-      of: [
-        defineField({
-          name: 'faqItem',
-          type: 'object',
-          fields: [
-            defineField({
-              name: 'question',
-              title: 'Question',
-              type: 'string'
-            }),
-            defineField({ name: 'answer', title: 'Answer', type: 'text' })
-          ]
-        })
-      ]
+      of: [{ type: 'faqItem' }]
     }),
 
     // Q&A Page
@@ -448,29 +378,7 @@ export default defineType({
       group: 'schema',
       fieldset: 'schemaLists',
       hidden: ({ parent }) => parent?.schemaType !== 'QAPage',
-      of: [
-        defineField({
-          name: 'qaItem',
-          type: 'object',
-          fields: [
-            defineField({
-              name: 'question',
-              title: 'Question',
-              type: 'string'
-            }),
-            defineField({
-              name: 'upvoteCount',
-              title: 'Upvotes',
-              type: 'number'
-            }),
-            defineField({
-              name: 'acceptedAnswer',
-              title: 'Accepted Answer',
-              type: 'text'
-            })
-          ]
-        })
-      ]
+      of: [{ type: 'qaItem' }]
     }),
 
     // Recipe
@@ -490,20 +398,7 @@ export default defineType({
       group: 'schema',
       fieldset: 'schemaLists',
       hidden: ({ parent }) => parent?.schemaType !== 'Recipe',
-      of: [
-        defineField({
-          name: 'step',
-          type: 'object',
-          fields: [
-            defineField({ name: 'name', title: 'Step Title', type: 'string' }),
-            defineField({
-              name: 'text',
-              title: 'Step Description',
-              type: 'text'
-            })
-          ]
-        })
-      ]
+      of: [{ type: 'stepItem' }]
     }),
 
     // HowTo Steps
@@ -514,20 +409,7 @@ export default defineType({
       group: 'schema',
       fieldset: 'schemaLists',
       hidden: ({ parent }) => parent?.schemaType !== 'HowTo',
-      of: [
-        defineField({
-          name: 'step',
-          type: 'object',
-          fields: [
-            defineField({ name: 'name', title: 'Step Title', type: 'string' }),
-            defineField({
-              name: 'text',
-              title: 'Step Instructions',
-              type: 'text'
-            })
-          ]
-        })
-      ]
+      of: [{ type: 'stepItem' }]
     }),
 
     // Speakable (Rank Math PRO Feature)
@@ -552,16 +434,7 @@ export default defineType({
       fieldset: 'schemaLists',
       hidden: ({ parent }) =>
         !['ItemList', 'Carousel'].includes(parent?.schemaType),
-      of: [
-        defineField({
-          name: 'listItem',
-          type: 'object',
-          fields: [
-            defineField({ name: 'name', title: 'Item Name', type: 'string' }),
-            defineField({ name: 'url', title: 'Item URL', type: 'url' })
-          ]
-        })
-      ]
+      of: [{ type: 'listItem' }]
     })
   ]
 })

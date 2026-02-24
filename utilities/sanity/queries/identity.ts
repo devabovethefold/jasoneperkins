@@ -29,14 +29,20 @@ export const identity = `
       }
       socials {
         _type
+        bluesky
         facebook
+        github
+        googleMaps
         instagram
-        twitter
         linkedin
-        youtube
-        tiktok
         pinterest
+        threads
+        tiktok
+        twitter
+        youtube
       }
+      areaServed
+      priceRange
     }
   }
 `
@@ -74,14 +80,20 @@ export async function fetchIdentity(): Promise<Identity> {
           }
         ],
         socials: {
+          bluesky: '',
           facebook: '',
+          github: '',
+          googleMaps: '',
           instagram: '',
-          twitter: '',
           linkedin: '',
-          youtube: '',
+          pinterest: '',
+          threads: '',
           tiktok: '',
-          pinterest: ''
-        }
+          twitter: '',
+          youtube: ''
+        },
+        areaServed: [],
+        priceRange: ''
       }
     }
 

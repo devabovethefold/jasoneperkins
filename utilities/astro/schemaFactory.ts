@@ -26,236 +26,206 @@ import type {
   ContactPage,
   ProfilePage,
   CollectionPage,
-  WebPage
+  WebPage,
+  School
 } from 'schema-dts'
 import type { SEO } from '../sanity/interfaces/seo'
 import type { Identity } from '../sanity/interfaces/identity'
 
-export function generateSchema(
-  data: SEO,
-  identity?: Identity
-): WithContext<Thing> {
-  const base = {
-    '@context': 'https://schema.org',
-    '@type': data.schemaType || 'WebPage',
-    name: data.metaTitle,
-    description: data.metaDescription,
-    url: data.canonicalUrl
-  }
+// Helper to generate the correct schema context for each referenced entity
+function buildEntity(entityData: any): any {
+  if (!entityData) return null
 
-  // Helper to optionally add shared fields
-  const addShared = (obj: any) => {
-    if (data.authorName)
-      obj.author = { '@type': 'Person', name: data.authorName }
-    if (data.datePublished) obj.datePublished = data.datePublished
-    if (data.reviewRating) {
-      obj.aggregateRating = {
-        '@type': 'AggregateRating',
-        ratingValue: data.reviewRating,
-        bestRating: 5
+  const baseId = 'https://jasoneperkins.com'
+  const slugifiedName = entityData.name?.replace(/\s+/g, '-').toLowerCase()
+  const entityId = `${baseId}/#${slugifiedName}`
+
+  switch (entityData._type) {
+    case 'seoPerson':
+      return {
+        '@type': 'Person',
+        '@id': entityId,
+        name: entityData.name,
+        jobTitle: entityData.jobTitle,
+        description: entityData.description,
+        image: entityData.image?.asset?.url,
+        sameAs: entityData.sameAs,
+        knowsAbout: entityData.knowsAbout,
+        worksFor: entityData.worksFor
+          ? { '@type': 'Organization', name: entityData.worksFor }
+          : undefined,
+        award: entityData.awards
       }
-    }
-    return obj
-  }
-
-  const addBusiness = (obj: any) => {
-    // Fallback to globally fetched Identity info if SEO object is missing fields
-    if (data.email || identity?.email) obj.email = data.email || identity?.email
-    if (data.telephone || identity?.phone)
-      obj.telephone = data.telephone || identity?.phone
-
-    if (data.address) {
-      obj.address = {
-        '@type': 'PostalAddress',
-        streetAddress: data.address.streetAddress,
-        addressLocality: data.address.addressLocality,
-        addressRegion: data.address.addressRegion,
-        postalCode: data.address.postalCode,
-        addressCountry: data.address.addressCountry
-      }
-    } else if (identity?.address) {
-      obj.address = identity.address
-    }
-
-    if (identity?.officeHours?.length) {
-      obj.openingHoursSpecification = identity.officeHours.map((hours) => ({
-        '@type': 'OpeningHoursSpecification',
-        dayOfWeek: hours.days,
-        opens: hours.opens,
-        closes: hours.closes
-      }))
-    }
-    return obj
-  }
-
-  const addProductOffer = (obj: any) => {
-    if (data.price || data.availability) {
-      obj.offers = {
-        '@type': 'Offer',
-        price: data.price,
-        priceCurrency: data.priceCurrency || 'USD',
-        availability: data.availability
-          ? `https://schema.org/${data.availability}`
-          : undefined
-      }
-    }
-    return obj
-  }
-
-  // Map to Specific Types
-  switch (data.schemaType) {
-    case 'LocalBusiness':
-    case 'Organization':
-    case 'Restaurant':
-      return addBusiness({ ...base }) as WithContext<
-        LocalBusiness | Organization
-      >
-
-    case 'Person':
-      return addBusiness({
-        ...base,
-        jobTitle: data.jobTitle
-      }) as WithContext<Person>
-
-    case 'Article':
-    case 'BlogPosting':
-    case 'NewsArticle':
-      return addShared({ ...base, headline: data.metaTitle }) as WithContext<
-        Article | BlogPosting
-      >
-
-    case 'Product':
-      return addShared(addProductOffer({ ...base })) as WithContext<Product>
-
-    case 'FAQPage':
+    case 'seoService':
       return {
-        ...base,
-        mainEntity: data.faqItems?.map((item) => ({
-          '@type': 'Question',
-          name: item.question,
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: item.answer
-          }
-        }))
-      } as WithContext<FAQPage>
-
-    case 'QAPage':
-      return {
-        ...base,
-        mainEntity: data.qaItems?.map((item) => ({
-          '@type': 'Question',
-          name: item.question,
-          upvoteCount: item.upvoteCount,
-          acceptedAnswer: item.acceptedAnswer
-            ? {
-                '@type': 'Answer',
-                text: item.acceptedAnswer
-              }
-            : undefined
-        }))
-      } as WithContext<QAPage>
-
-    case 'Recipe':
-      return addShared({
-        ...base,
-        recipeIngredient: data.recipeIngredients,
-        recipeInstructions: data.recipeInstructions?.map((step) => ({
-          '@type': 'HowToStep',
-          name: step.name,
-          text: step.text
-        }))
-      }) as WithContext<Recipe>
-
-    case 'HowTo':
-      return {
-        ...base,
-        step: data.howToSteps?.map((step) => ({
-          '@type': 'HowToStep',
-          name: step.name,
-          text: step.text
-        }))
-      } as WithContext<HowTo>
-
-    case 'BreadcrumbList':
-      return {
-        ...base,
-        itemListElement: data.schemaBreadcrumbs?.map((crumb, index) => ({
-          '@type': 'ListItem',
-          position: index + 1,
-          name: crumb.name,
-          item: crumb.item
-        }))
-      } as WithContext<BreadcrumbList>
-
-    case 'JobPosting':
-      return {
-        ...addShared(base),
-        baseSalary: data.price
+        '@type': 'Service',
+        '@id': entityId,
+        name: entityData.name,
+        description: entityData.description,
+        image: entityData.image?.asset?.url,
+        serviceType: entityData.serviceType,
+        areaServed: entityData.areaServed?.map((area: string) => ({
+          '@type': 'Place',
+          name: area
+        })),
+        aggregateRating: entityData.aggregateRating
           ? {
-              '@type': 'MonetaryAmount',
-              currency: data.priceCurrency || 'USD',
-              value: { '@type': 'QuantitativeValue', value: data.price }
+              '@type': 'AggregateRating',
+              ratingValue: entityData.aggregateRating.ratingValue,
+              reviewCount: entityData.aggregateRating.reviewCount,
+              bestRating: 5
             }
           : undefined,
-        employmentType: data.employmentType,
-        hiringOrganization: data.hiringOrganization
+        offers: entityData.priceRange
           ? {
-              '@type': 'Organization',
-              name: data.hiringOrganization
+              '@type': 'Offer',
+              priceSpecification: {
+                '@type': 'PriceSpecification',
+                price: entityData.priceRange
+              }
             }
           : undefined
-      } as WithContext<JobPosting>
-
-    case 'Event':
-      return addBusiness(addProductOffer({ ...base })) as WithContext<Event>
-
-    case 'SoftwareApplication':
-      return addShared(
-        addProductOffer({ ...base, operatingSystem: data.operatingSystem })
-      ) as WithContext<SoftwareApplication>
-
-    case 'Book':
-      return addShared({ ...base, isbn: data.isbn }) as WithContext<Book>
-
-    case 'VideoObject':
-    case 'PodcastEpisode':
-    case 'MusicRecording':
-      return addShared({
-        ...base,
-        duration: data.duration,
-        contentUrl: data.contentUrl
-      }) as WithContext<VideoObject | PodcastEpisode | MusicRecording>
-
-    case 'ItemList':
-    case 'Carousel':
+      }
+    case 'seoLocation':
       return {
-        ...base,
-        itemListElement: data.itemListElements?.map((item, index) => ({
-          '@type': 'ListItem',
-          position: index + 1,
-          url: item.url,
-          name: item.name
-        }))
-      } as WithContext<ItemList>
-
-    case 'ClaimReview':
-      return addShared({
-        ...base,
-        claimReviewed: data.claimReviewed
-      }) as WithContext<ClaimReview>
-
-    case 'Speakable':
-      return {
-        ...base,
-        speakable: {
-          '@type': 'SpeakableSpecification',
-          cssSelector: data.speakableSelectors
-        }
-      } as WithContext<WebPage>
-
+        '@type': 'LocalBusiness',
+        '@id': entityId,
+        name: entityData.name,
+        telephone: entityData.telephone,
+        areaServed: entityData.areaServed?.map((area: string) => ({
+          '@type': 'AdministrativeArea',
+          name: area
+        })),
+        address: entityData.address
+          ? {
+              '@type': 'PostalAddress',
+              ...entityData.address
+            }
+          : undefined,
+        geo: entityData.geoCoordinates
+          ? {
+              '@type': 'GeoCoordinates',
+              latitude: entityData.geoCoordinates.latitude,
+              longitude: entityData.geoCoordinates.longitude
+            }
+          : undefined,
+        openingHoursSpecification: entityData.officeHours?.map(
+          (hours: any) => ({
+            '@type': 'OpeningHoursSpecification',
+            dayOfWeek: hours.days,
+            opens: hours.opens,
+            closes: hours.closes
+          })
+        )
+      }
     default:
-      // Fallback for WebPage, AboutPage, ContactPage, etc.
-      return base as WithContext<Thing>
+      return null
+  }
+}
+
+export function generateSchema(data: SEO, identity?: Identity): any {
+  const graph: any[] = []
+  const baseDomain = 'https://jasoneperkins.com'
+  const primaryEntityId = `${baseDomain}${data.canonicalUrl || '/'}#webpage`
+
+  // 1. Primary WebPage Entity
+  const webpage: any = {
+    '@type': data.schemaType || 'WebPage',
+    '@id': primaryEntityId,
+    name: data.metaTitle,
+    description: data.metaDescription,
+    url: `${baseDomain}${data.canonicalUrl || '/'}`,
+    inLanguage: 'en-US',
+    isPartOf: { '@id': `${baseDomain}/#website` }
+  }
+
+  // 2. Add Identity (Organization/LocalBusiness) to the Graph
+  if (identity) {
+    const identityId = `${baseDomain}/#identity`
+    const orgEntity: any = {
+      '@type': 'LocalBusiness',
+      '@id': identityId,
+      name: identity.name,
+      url: baseDomain,
+      logo: identity.logo?.asset?.url,
+      email: identity.email,
+      telephone: identity.phone,
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: identity.address // Identity currently uses a string here
+      },
+      priceRange: identity.priceRange,
+      areaServed: identity.areaServed?.map((area) => ({
+        '@type': 'AdministrativeArea',
+        name: area
+      })),
+      sameAs: Object.values(identity.socials || {}).filter(Boolean)
+    }
+
+    // Link WebPage to the Identity
+    webpage.publisher = { '@id': identityId }
+    if (data.schemaType === 'AboutPage') {
+      webpage.about = { '@id': identityId }
+    }
+
+    graph.push(orgEntity)
+  }
+
+  // 3. Process Custom Page Fields (FAQs, Instructions, etc.)
+  if (data.schemaBreadcrumbs?.length) {
+    webpage.breadcrumb = {
+      '@type': 'BreadcrumbList',
+      '@id': `${primaryEntityId}#breadcrumb`,
+      itemListElement: data.schemaBreadcrumbs.map((crumb, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        name: crumb.name,
+        item: crumb.item ? `${baseDomain}${crumb.item}` : undefined
+      }))
+    }
+  }
+
+  if (data.faqItems?.length) {
+    webpage.mainEntity = data.faqItems.map((item) => ({
+      '@type': 'Question',
+      name: item.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: item.answer
+      }
+    }))
+  }
+
+  if (data.schemaType === 'Recipe' && data.recipeInstructions) {
+    webpage.recipeIngredient = data.recipeIngredients
+    webpage.recipeInstructions = data.recipeInstructions.map((step) => ({
+      '@type': 'HowToStep',
+      name: step.name,
+      text: step.text
+    }))
+  }
+
+  // 4. Process the referenced SEO Entities (The Graph Magic)
+  if (data.pageEntities && data.pageEntities.length > 0) {
+    data.pageEntities.forEach((entityRef) => {
+      const generatedEntity = buildEntity(entityRef)
+      if (generatedEntity) {
+        graph.push(generatedEntity)
+
+        // Robust linking: If page is "About" the entity (Person, Service, etc.)
+        if (!webpage.about) webpage.about = []
+        if (Array.isArray(webpage.about)) {
+          webpage.about.push({ '@id': generatedEntity['@id'] })
+        }
+      }
+    })
+  }
+
+  // Add webpage to graph at the end or wherever preferred
+  graph.push(webpage)
+
+  return {
+    '@context': 'https://schema.org',
+    '@graph': graph
   }
 }

@@ -1,9 +1,13 @@
 export interface Socials {
-  facebook: string
-  instagram: string
-  twitter: string
-  linkedin: string
-  youtube: string
-  tiktok: string
-  pinterest: string
+  bluesky?: string
+  facebook?: string
+  github?: string
+  googleMaps?: string
+  instagram?: string
+  linkedin?: string
+  pinterest?: string
+  threads?: string
+  tiktok?: string
+  twitter?: string
+  youtube?: string
 }
