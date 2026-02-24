@@ -220,6 +220,7 @@ export default defineType({
       of: [
         {
           type: 'reference',
+          title: 'SEO Entity',
           to: [
             { type: 'seoPerson' },
             { type: 'seoService' },

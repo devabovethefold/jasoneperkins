@@ -2,7 +2,7 @@ import { defineType, defineField } from 'sanity'
 
 export default defineType({
   name: 'seoLocation',
-  title: 'SEO Entity: Physical Location',
+  title: 'Location',
   type: 'document',
   icon: () => '📍',
   fields: [
