@@ -1,5 +1,6 @@
 import { fetchGraphQL } from '@sanity/services'
 import type { PageInterface as Page } from '../registry'
+import { seoFragment } from './fragments/seo'
 
 export const page = `
   query GetPage($slug: String!) {
@@ -52,17 +53,11 @@ export const page = `
         }
       }
       seo {
-        _type
-        metaTitle
-        metaDescription
-        breadcrumbsTitle
-        canonicalUrl
-        noIndex
-        noFollow
-        schemaType
+        ...SeoFields
       }
     }
   }
+  ${seoFragment}
 `
 
 export async function fetchPage(slug: string): Promise<Page> {

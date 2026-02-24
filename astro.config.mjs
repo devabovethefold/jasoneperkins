@@ -4,11 +4,10 @@ import { loadEnv } from 'vite'
 
 import alpinejs from '@astrojs/alpinejs'
 import cloudflare from '@astrojs/cloudflare'
+import icon from 'astro-icon'
 import sanity from '@sanity/astro'
 import react from '@astrojs/react'
 import tailwindcss from '@tailwindcss/vite'
-
-import icon from 'astro-icon'
 
 const {
   PUBLIC_SANITY_PROJECT_ID = 'bghrocg0',
@@ -37,16 +36,23 @@ export default defineConfig({
     domains: ['assets.jasoneperkins.com']
   },
   integrations: [
+    alpinejs(),
+    icon({
+      include: {
+        'line-md': [
+          'moon-to-sunny-outline-loop-transition',
+          'sunny-outline-to-moon-loop-transition'
+        ]
+      }
+    }),
+    react(),
     sanity({
       projectId: PUBLIC_SANITY_PROJECT_ID,
       dataset: PUBLIC_SANITY_DATASET,
       useCdn: false,
       apiVersion: '2025-01-28',
       studioBasePath: '/studio'
-    }),
-    react(),
-    alpinejs(),
-    icon()
+    })
   ],
   output: 'server',
   vite: {

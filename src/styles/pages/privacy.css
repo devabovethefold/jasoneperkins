@@ -1,7 +1,7 @@
 @reference "tailwindcss";
 
 section {
-  @apply py-8;
+  @apply py-8!;
 
   /* &:nth-of-type(2n + 1) {
     @apply bg-ne;

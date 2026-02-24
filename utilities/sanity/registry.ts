@@ -25,6 +25,7 @@ export const schemaTypes = [...documentTypes, ...objectTypes]
 
 export type {
   CustomImageInterface,
+  IdentityInterface,
   InfoInterface,
   PageInterface,
   SectionInterface,

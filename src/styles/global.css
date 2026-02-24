@@ -8,6 +8,7 @@
 @import './themes/_dark.css';
 @import './themes/_client.css';
 
+@import './base/_animations.css';
 @import './base/_colors.css';
 @import './base/_content.css';
 @import './base/_typography.css';

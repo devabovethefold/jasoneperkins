@@ -2,23 +2,35 @@
 // Astro
 import {ClientRouter} from 'astro:transitions'
 
+// Components
+import SchemaOrg from '@components/SchemaOrg.astro'
+
+// Utilities
+import {generateSchema} from '@utilities/astro/schemaFactory'
+
 interface Props {
   title: string
   seo: any
 }
 
 const {title, seo} = Astro.props
+const schema = seo ? generateSchema(seo) : undefined
 ---
 
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{title}</title>
-  <meta name="description" content="" />
+  <meta name="description" content={seo?.metaDescription || ''} />
 
-  <meta property="og:title" content="" />
-  <meta property="og:type" content="" />
-  <meta property="og:url" content="" />
+  <meta property="og:title" content={seo?.metaTitle || title} />
+  <meta
+    property="og:type"
+    content={seo?.schemaType === 'Article' || seo?.schemaType === 'BlogPosting'
+      ? 'article'
+      : 'website'}
+  />
+  <meta property="og:url" content={seo?.canonicalUrl || ''} />
   <meta property="og:image" content="" />
   <meta property="og:image:alt" content="" />
 
@@ -26,11 +38,17 @@ const {title, seo} = Astro.props
   <link rel="icon" href="/icon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="icon.png" />
 
+  {seo?.canonicalUrl && <link rel="canonical" href={seo.canonicalUrl} />}
+
   <link rel="manifest" href="site.webmanifest" />
   <meta name="theme-color" content="#fafafa" />
   <meta name="generator" content={Astro.generator} />
 
+  {seo?.noIndex && <meta name="robots" content="noindex" />}
+  {seo?.noFollow && <meta name="robots" content="nofollow" />}
+
   <ClientRouter />
+  {schema && <SchemaOrg {schema} />}
   <script is:inline>
     const theme =
       JSON.parse(localStorage.getItem('_x_theme')) ||
