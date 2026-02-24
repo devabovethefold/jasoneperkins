@@ -223,7 +223,13 @@ export default defineType({
           to: [
             { type: 'seoPerson' },
             { type: 'seoService' },
-            { type: 'seoLocation' }
+            { type: 'seoLocation' },
+            { type: 'seoFaq' },
+            { type: 'seoReview' },
+            { type: 'seoEvent' },
+            { type: 'seoProject' },
+            { type: 'seoJob' },
+            { type: 'seoProduct' }
           ]
         }
       ]

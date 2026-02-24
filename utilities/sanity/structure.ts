@@ -35,22 +35,52 @@ export const structure: StructureResolver = (S) =>
 
               // Reusable SEO Entities
               S.listItem()
+                .title('Events')
+                .icon(() => '📅')
+                .child(S.documentTypeList('seoEvent').title('Event Entities')),
+              S.listItem()
+                .title('FAQs')
+                .icon(() => '❓')
+                .child(S.documentTypeList('seoFaq').title('FAQ Entities')),
+              S.listItem()
+                .title('Jobs')
+                .icon(() => '📢')
+                .child(S.documentTypeList('seoJob').title('Job Entities')),
+              S.listItem()
+                .title('Locations')
+                .icon(() => '📍')
+                .child(
+                  S.documentTypeList('seoLocation').title('Location Entities')
+                ),
+              S.listItem()
                 .title('People')
                 .icon(() => '👤')
                 .child(
                   S.documentTypeList('seoPerson').title('People Entities')
                 ),
               S.listItem()
+                .title('Products')
+                .icon(() => '📦')
+                .child(
+                  S.documentTypeList('seoProduct').title('Product Entities')
+                ),
+              S.listItem()
+                .title('Projects')
+                .icon(() => '🎨')
+                .child(
+                  S.documentTypeList('seoProject').title('Project Entities')
+                ),
+              S.listItem()
+                .title('Reviews')
+                .icon(() => '⭐')
+                .child(
+                  S.documentTypeList('seoReview').title('Review Entities')
+                ),
+              S.listItem()
                 .title('Services')
                 .icon(() => '💼')
                 .child(
                   S.documentTypeList('seoService').title('Service Entities')
-                ),
-              S.listItem()
-                .title('Locations')
-                .icon(() => '📍')
-                .child(
-                  S.documentTypeList('seoLocation').title('Location Entities')
                 )
             ])
         ),
@@ -66,6 +96,12 @@ export const structure: StructureResolver = (S) =>
             'seoPerson',
             'seoService',
             'seoLocation',
+            'seoFaq',
+            'seoReview',
+            'seoEvent',
+            'seoProject',
+            'seoJob',
+            'seoProduct',
             'media.tag'
           ].includes(item.getId()!)
       )
