@@ -29,8 +29,12 @@ import type {
   WebPage
 } from 'schema-dts'
 import type { SEO } from '../sanity/interfaces/seo'
+import type { Identity } from '../sanity/interfaces/identity'
 
-export function generateSchema(data: SEO): WithContext<Thing> {
+export function generateSchema(
+  data: SEO,
+  identity?: Identity
+): WithContext<Thing> {
   const base = {
     '@context': 'https://schema.org',
     '@type': data.schemaType || 'WebPage',
@@ -55,8 +59,11 @@ export function generateSchema(data: SEO): WithContext<Thing> {
   }
 
   const addBusiness = (obj: any) => {
-    if (data.email) obj.email = data.email
-    if (data.telephone) obj.telephone = data.telephone
+    // Fallback to globally fetched Identity info if SEO object is missing fields
+    if (data.email || identity?.email) obj.email = data.email || identity?.email
+    if (data.telephone || identity?.phone)
+      obj.telephone = data.telephone || identity?.phone
+
     if (data.address) {
       obj.address = {
         '@type': 'PostalAddress',
@@ -66,6 +73,17 @@ export function generateSchema(data: SEO): WithContext<Thing> {
         postalCode: data.address.postalCode,
         addressCountry: data.address.addressCountry
       }
+    } else if (identity?.address) {
+      obj.address = identity.address
+    }
+
+    if (identity?.officeHours?.length) {
+      obj.openingHoursSpecification = identity.officeHours.map((hours) => ({
+        '@type': 'OpeningHoursSpecification',
+        dayOfWeek: hours.days,
+        opens: hours.opens,
+        closes: hours.closes
+      }))
     }
     return obj
   }

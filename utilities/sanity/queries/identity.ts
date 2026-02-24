@@ -22,7 +22,11 @@ export const identity = `
       email
       phone
       address
-      officeHours
+      officeHours {
+        days
+        opens
+        closes
+      }
       socials {
         _type
         facebook
@@ -62,7 +66,13 @@ export async function fetchIdentity(): Promise<Identity> {
         email: 'info@email.org',
         phone: '555-555-5555',
         address: '123 Main St, Anytown, USA',
-        officeHours: 'Mon-Fri: 8:00 AM - 5:30 PM',
+        officeHours: [
+          {
+            days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+            opens: '08:00',
+            closes: '17:30'
+          }
+        ],
         socials: {
           facebook: '',
           instagram: '',

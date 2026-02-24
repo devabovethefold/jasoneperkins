@@ -50,10 +50,70 @@ export default defineType({
     defineField({
       name: 'officeHours',
       title: 'Office Hours',
-      type: 'string',
-      description: 'e.g., Monday - Friday, 8:00 AM - 4:00 PM',
-      initialValue: 'Mon-Fri: 8:00 AM - 5:30 PM',
-      group: 'contact'
+      type: 'array',
+      group: 'contact',
+      description:
+        'Granular business hours for Schema.org LocalBusiness indexing.',
+      of: [
+        defineField({
+          name: 'hoursPattern',
+          type: 'object',
+          fields: [
+            defineField({
+              name: 'days',
+              title: 'Days of the Week',
+              type: 'array',
+              of: [{ type: 'string' }],
+              options: {
+                list: [
+                  { title: 'Monday', value: 'Monday' },
+                  { title: 'Tuesday', value: 'Tuesday' },
+                  { title: 'Wednesday', value: 'Wednesday' },
+                  { title: 'Thursday', value: 'Thursday' },
+                  { title: 'Friday', value: 'Friday' },
+                  { title: 'Saturday', value: 'Saturday' },
+                  { title: 'Sunday', value: 'Sunday' }
+                ]
+              },
+              validation: (Rule) => Rule.required()
+            }),
+            defineField({
+              name: 'opens',
+              title: 'Opening Time',
+              type: 'string',
+              description: 'Format: HH:MM (e.g. 08:00)',
+              validation: (Rule) =>
+                Rule.required().regex(/^([01]\d|2[0-3]):([0-5]\d)$/, {
+                  name: 'HH:MM Format'
+                })
+            }),
+            defineField({
+              name: 'closes',
+              title: 'Closing Time',
+              type: 'string',
+              description: 'Format: HH:MM (e.g. 17:30)',
+              validation: (Rule) =>
+                Rule.required().regex(/^([01]\d|2[0-3]):([0-5]\d)$/, {
+                  name: 'HH:MM Format'
+                })
+            })
+          ],
+          preview: {
+            select: {
+              days: 'days',
+              opens: 'opens',
+              closes: 'closes'
+            },
+            prepare(selection) {
+              const { days, opens, closes } = selection
+              return {
+                title: `${days?.join(', ') || 'Select days'}`,
+                subtitle: `${opens || '??'} to ${closes || '??'}`
+              }
+            }
+          }
+        })
+      ]
     }),
     defineField({
       name: 'socials',
