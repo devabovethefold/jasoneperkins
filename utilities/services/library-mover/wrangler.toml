@@ -1,13 +1,13 @@
-name = "jasoneperkins-library-mover"
+name = "media-mover"
 main = "src/index.ts"
 compatibility_date = "2024-02-15"
 
 [[r2_buckets]]
 binding = "BUCKET"
-bucket_name = "jasoneperkins"
+bucket_name = "media-vault"
 
 [vars]
-PUBLIC_DOMAIN = "https://assets.jasoneperkins.com"
+PUBLIC_DOMAIN = "https://assets.example.com"
 
 [observability]
 enabled = true

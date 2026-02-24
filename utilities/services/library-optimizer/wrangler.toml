@@ -1,4 +1,4 @@
-name = "jasoneperkins-library-optimizer"
+name = "media-optimizer"
 main = "src/index.ts"
 compatibility_date = "2024-02-15"
 
@@ -9,7 +9,7 @@ SANITY_DATASET = "production"
 
 [[services]]
 binding = "MOVER_SERVICE"
-service = "jasoneperkins-library-mover"
+service = "media-mover"
 
 [observability]
 enabled = true

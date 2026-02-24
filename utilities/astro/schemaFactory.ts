@@ -36,7 +36,7 @@ import type { Identity } from '../sanity/interfaces/identity'
 function buildEntity(entityData: any): any {
   if (!entityData) return null
 
-  const baseId = 'https://jasoneperkins.com'
+  const baseId = 'https://site-foundation.com'
   const slugifiedName = entityData.name?.replace(/\s+/g, '-').toLowerCase()
   const entityId = `${baseId}/#${slugifiedName}`
 
@@ -174,7 +174,7 @@ function buildEntity(entityData: any): any {
 
 export function generateSchema(data: SEO, identity?: Identity): any {
   const graph: any[] = []
-  const baseDomain = 'https://jasoneperkins.com'
+  const baseDomain = 'https://site-foundation.com'
   const primaryEntityId = `${baseDomain}${data.canonicalUrl || '/'}#webpage`
 
   // 1. Primary WebPage Entity

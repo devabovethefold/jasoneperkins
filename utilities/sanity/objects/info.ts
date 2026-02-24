@@ -57,7 +57,7 @@ export default defineType({
       name: 'author',
       title: 'Content Author',
       type: 'string',
-      initialValue: 'Jason E. Perkins'
+      initialValue: 'Site Author'
     }),
     defineField({
       name: 'publishedDate',

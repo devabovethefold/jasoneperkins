@@ -33,7 +33,7 @@ export default defineConfig({
     }
   },
   image: {
-    domains: ['assets.jasoneperkins.com']
+    domains: ['assets.example.com']
   },
   integrations: [
     alpinejs(),

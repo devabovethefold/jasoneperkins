@@ -51,7 +51,7 @@ export default defineType({
       title: 'Professional Affiliation',
       type: 'string',
       description: 'e.g., Perkins Creative, Google, etc.',
-      initialValue: 'Jason Perkins'
+      initialValue: 'Site Administrator'
     }),
     defineField({
       name: 'awards',

@@ -49,7 +49,7 @@ if (inferSize && image?.asset?._id) {
 
 // Read the public domain for asset formatting, fallback to jasoneperkins
 const assetDomain =
-  import.meta.env.PUBLIC_DOMAIN || 'https://assets.jasoneperkins.com'
+  import.meta.env.PUBLIC_DOMAIN || 'https://assets.example.com'
 
 let finalSrc = src
 let customSrcset = ''
@@ -57,7 +57,7 @@ let customSrcset = ''
 // If the source is coming from our specific R2 bucket, construct the Cloudflare Image Resizing URL
 if (src && src.startsWith(assetDomain)) {
   // Extract strictly the filename (which is the R2 key)
-  // E.g., https://assets.jasoneperkins.com/teacher-students-math-abacus-ef3a18.webp -> teacher-students-math-abacus-ef3a18.webp
+  // E.g., https://assets.example.com/teacher-students-math-abacus-ef3a18.webp -> teacher-students-math-abacus-ef3a18.webp
   const urlParts = src.split('/')
   const key = urlParts[urlParts.length - 1]
 

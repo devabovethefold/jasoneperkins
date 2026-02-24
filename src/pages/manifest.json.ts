@@ -6,7 +6,7 @@ export const GET: APIRoute = async () => {
 
   const manifest = {
     short_name: identity?.shortName || identity?.name || 'App',
-    name: identity?.name || 'Jason E. Perkins App',
+    name: identity?.name || 'Site Foundation App',
     icons: [
       {
         src: '/icon.png',
