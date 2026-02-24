@@ -1,9 +1,5 @@
 @reference "tailwindcss";
 
-@import '@fontsource-variable/inter';
-@import '@fontsource-variable/merriweather';
-@import '@fontsource/poppins';
-
 .font-sans {
   font-family: var(--font-sans);
 }
