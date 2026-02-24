@@ -19,6 +19,12 @@ export default defineType({
       type: 'string'
     }),
     defineField({
+      name: 'email',
+      title: 'Local Email',
+      type: 'string',
+      validation: (Rule) => Rule.email()
+    }),
+    defineField({
       name: 'address',
       title: 'Physical Address',
       type: 'address',

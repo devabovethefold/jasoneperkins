@@ -9,6 +9,13 @@ export default defineType({
     { name: 'contact', title: 'Contact Details' },
     { name: 'socials', title: 'Socials Media Links' }
   ],
+  fieldsets: [
+    {
+      name: 'deprecated',
+      title: 'Deprecated (Old Contact Info)',
+      options: { collapsible: true, collapsed: true }
+    }
+  ],
   fields: [
     defineField({
       name: 'name',
@@ -36,17 +43,35 @@ export default defineType({
       group: 'identity'
     }),
     defineField({
+      name: 'mainLocation',
+      title: 'Primary / Main Location',
+      type: 'reference',
+      to: [{ type: 'seoLocation' }],
+      group: 'contact',
+      description: 'The headquarters or primary physical office.'
+    }),
+    defineField({
+      name: 'otherLocations',
+      title: 'Other Locations / Branches',
+      type: 'array',
+      of: [{ type: 'reference', to: [{ type: 'seoLocation' }] }],
+      group: 'contact',
+      description: 'Secondary physical locations or service branches.'
+    }),
+    defineField({
       name: 'email',
-      title: 'Contact Email',
+      title: 'Organization-wide Email',
       type: 'string',
       group: 'contact',
+      description: 'General inquiry email if different from location emails.',
       validation: (Rule) => Rule.email()
     }),
     defineField({
       name: 'phone',
-      title: 'Phone Number',
+      title: 'Phone Number (Legacy)',
       type: 'string',
       group: 'contact',
+      fieldset: 'deprecated',
       validation: (Rule) =>
         Rule.regex(/^[0-9+\-\s()]+$/, {
           name: 'phone number'
@@ -54,16 +79,18 @@ export default defineType({
     }),
     defineField({
       name: 'address',
-      title: 'Physical Address',
+      title: 'Physical Address (Legacy)',
       type: 'text',
       rows: 3,
-      group: 'contact'
+      group: 'contact',
+      fieldset: 'deprecated'
     }),
     defineField({
       name: 'officeHours',
-      title: 'Office Hours',
+      title: 'Office Hours (Legacy)',
       type: 'array',
       group: 'contact',
+      fieldset: 'deprecated',
       description:
         'Granular business hours for Schema.org LocalBusiness indexing.',
       of: [{ type: 'hours' }]
