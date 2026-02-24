@@ -89,6 +89,14 @@ export default defineType({
       type: 'string',
       group: 'identity',
       description: 'e.g., $$, or "Budget-friendly".'
+    }),
+    defineField({
+      name: 'reviews',
+      title: 'Business Reviews',
+      type: 'array',
+      group: 'identity',
+      of: [{ type: 'review' }],
+      description: 'Testimonials for the global business entity.'
     })
   ]
 })

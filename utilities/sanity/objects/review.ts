@@ -3,7 +3,7 @@ import { defineType, defineField } from 'sanity'
 export default defineType({
   name: 'review',
   title: 'Business Review / Testimonial',
-  type: 'document',
+  type: 'object',
   icon: () => '⭐',
   fields: [
     defineField({
@@ -30,13 +30,6 @@ export default defineType({
       type: 'text',
       rows: 4,
       validation: (Rule) => Rule.required()
-    }),
-    defineField({
-      name: 'itemReviewed',
-      title: 'Item Reviewed',
-      type: 'reference',
-      to: [{ type: 'seoService' }, { type: 'seoLocation' }],
-      description: 'Link this review to a specific service or location.'
     }),
     defineField({
       name: 'authorImage',

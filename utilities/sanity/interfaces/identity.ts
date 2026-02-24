@@ -17,4 +17,11 @@ export interface Identity {
   socials: Socials
   areaServed?: string[]
   priceRange?: string
+  reviews?: {
+    author: string
+    datePublished: string
+    reviewRating: number
+    reviewBody: string
+    authorImage?: { asset: { url: string } }
+  }[]
 }

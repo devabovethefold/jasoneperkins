@@ -43,6 +43,13 @@ export const identity = `
       }
       areaServed
       priceRange
+      reviews {
+        author
+        datePublished
+        reviewRating
+        reviewBody
+        authorImage { asset { url } }
+      }
     }
   }
 `

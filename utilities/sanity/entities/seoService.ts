@@ -48,10 +48,17 @@ export default defineType({
     }),
     defineField({
       name: 'aggregateRating',
-      title: 'Aggregate Rating (Manual)',
+      title: 'Aggregate Rating (Manual Override)',
       type: 'seoAggregateRating',
       description:
-        'Optional: Manually enter ratings to showcase stars in search results.'
+        'Optional: Manually enter ratings if no individual reviews are listed below.'
+    }),
+    defineField({
+      name: 'reviews',
+      title: 'Service Reviews',
+      type: 'array',
+      of: [{ type: 'review' }],
+      description: 'Individual reviews for this specific service.'
     })
   ],
   preview: {

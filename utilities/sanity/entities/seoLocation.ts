@@ -42,6 +42,13 @@ export default defineType({
       type: 'array',
       of: [{ type: 'string' }],
       description: 'e.g., "30 mile radius", or "Cuyahoga County".'
+    }),
+    defineField({
+      name: 'reviews',
+      title: 'Location Reviews',
+      type: 'array',
+      of: [{ type: 'review' }],
+      description: 'Individual reviews for this specific local office.'
     })
   ],
   preview: {

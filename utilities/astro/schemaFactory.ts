@@ -208,6 +208,31 @@ export function generateSchema(data: SEO, identity?: Identity): any {
         '@type': 'AdministrativeArea',
         name: area
       })),
+      aggregateRating:
+        (identity.reviews?.length || 0) > 0
+          ? {
+              '@type': 'AggregateRating',
+              ratingValue: (
+                identity.reviews!.reduce(
+                  (acc: number, r: any) => acc + r.reviewRating,
+                  0
+                ) / identity.reviews!.length
+              ).toFixed(1),
+              reviewCount: identity.reviews!.length,
+              bestRating: 5
+            }
+          : undefined,
+      review: identity.reviews?.map((r: any) => ({
+        '@type': 'Review',
+        author: { '@type': 'Person', name: r.author },
+        datePublished: r.datePublished,
+        reviewBody: r.reviewBody,
+        reviewRating: {
+          '@type': 'Rating',
+          ratingValue: r.reviewRating,
+          bestRating: 5
+        }
+      })),
       sameAs: Object.values(identity.socials || {}).filter(Boolean)
     }
 

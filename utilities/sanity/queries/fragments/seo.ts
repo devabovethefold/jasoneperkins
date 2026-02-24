@@ -45,11 +45,11 @@ export const seoFragment = `
           ratingValue
           reviewCount
         }
-        "reviews": *[_type == "review" && references(^._id)] {
-          author,
-          datePublished,
-          reviewRating,
-          reviewBody,
+        reviews {
+          author
+          datePublished
+          reviewRating
+          reviewBody
           authorImage { asset { url } }
         }
       }
@@ -74,11 +74,11 @@ export const seoFragment = `
           closes
         }
         areaServed
-        "reviews": *[_type == "review" && references(^._id)] {
-          author,
-          datePublished,
-          reviewRating,
-          reviewBody,
+        reviews {
+          author
+          datePublished
+          reviewRating
+          reviewBody
           authorImage { asset { url } }
         }
       }

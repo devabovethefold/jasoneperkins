@@ -4,7 +4,6 @@ import Identity from './documents/identity'
 import SeoPerson from './entities/seoPerson'
 import SeoService from './entities/seoService'
 import SeoLocation from './entities/seoLocation'
-import Review from './entities/review'
 
 // Object Imports
 import CustomImage from './objects/customImage'
@@ -21,6 +20,7 @@ import StepItem from './objects/stepItem'
 import ListItem from './objects/listItem'
 import SeoGeoCoordinates from './objects/seoGeoCoordinates'
 import SeoAggregateRating from './objects/seoAggregateRating'
+import Review from './objects/review'
 
 //Interface Imports
 import type { CustomImage as CustomImageInterface } from '@interfaces/customImage'
@@ -30,14 +30,7 @@ import type { Page as PageInterface } from '@interfaces/page'
 import type { Section as SectionInterface } from '@interfaces/section'
 import type { SEO as SEOInterface } from '@interfaces/seo'
 
-const documentTypes = [
-  Page,
-  Identity,
-  SeoPerson,
-  SeoService,
-  SeoLocation,
-  Review
-]
+const documentTypes = [Page, Identity, SeoPerson, SeoService, SeoLocation]
 
 const objectTypes = [
   CustomImage,
@@ -53,7 +46,8 @@ const objectTypes = [
   StepItem,
   ListItem,
   SeoGeoCoordinates,
-  SeoAggregateRating
+  SeoAggregateRating,
+  Review
 ]
 
 export const schemaTypes = [...documentTypes, ...objectTypes]
