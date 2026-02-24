@@ -9,31 +9,31 @@
 }
 
 body {
-  @apply leading-relaxed;
+  @apply font-sans leading-relaxed;
 }
 
 h1 {
-  @apply font-merriweather text-h1 leading-tight font-medium text-balance;
+  @apply text-h1 leading-tight font-medium text-balance;
 }
 
 h2 {
-  @apply text-h2 font-sans leading-tight font-medium text-balance;
+  @apply text-h2 leading-tight font-medium text-balance;
 }
 
 h3 {
-  @apply text-h3 font-sans leading-tight font-medium text-balance;
+  @apply text-h3 leading-tight font-medium text-balance;
 }
 
 h4 {
-  @apply text-h4 font-sans leading-tight font-medium text-balance;
+  @apply text-h4 leading-tight font-medium text-balance;
 }
 
 h5 {
-  @apply text-h5 font-sans leading-tight font-medium text-balance;
+  @apply text-h5 leading-tight font-medium text-balance;
 }
 
 h6 {
-  @apply font-sans leading-tight font-medium text-balance;
+  @apply leading-tight font-medium text-balance;
 }
 
 .small {
