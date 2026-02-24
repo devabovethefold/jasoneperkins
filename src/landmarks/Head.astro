@@ -7,6 +7,7 @@ import SchemaOrg from '@components/SchemaOrg.astro'
 
 // Utilities
 import {generateSchema} from '@utilities/astro/schemaFactory'
+import {fetchIdentity} from '@utilities/sanity/client'
 
 // Types
 import type {Identity} from '@utilities/sanity/interfaces/identity'
@@ -14,12 +15,12 @@ import type {Info} from '@utilities/sanity/interfaces/info'
 import type {SEO} from '@utilities/sanity/interfaces/seo'
 
 interface Props {
-  identity: Identity
   info: Info
   seo: SEO
 }
 
-const {identity, info, seo} = Astro.props
+const identity = await fetchIdentity()
+const {info, seo} = Astro.props
 const schema = seo ? generateSchema(seo, identity) : undefined
 
 const fallbackImage = info?.images?.[0] || identity?.logo

@@ -4,6 +4,7 @@ import Identity from './documents/identity'
 import SeoPerson from './entities/seoPerson'
 import SeoService from './entities/seoService'
 import SeoLocation from './entities/seoLocation'
+import Review from './entities/review'
 
 // Object Imports
 import CustomImage from './objects/customImage'
@@ -29,7 +30,14 @@ import type { Page as PageInterface } from '@interfaces/page'
 import type { Section as SectionInterface } from '@interfaces/section'
 import type { SEO as SEOInterface } from '@interfaces/seo'
 
-const documentTypes = [Page, Identity, SeoPerson, SeoService, SeoLocation]
+const documentTypes = [
+  Page,
+  Identity,
+  SeoPerson,
+  SeoService,
+  SeoLocation,
+  Review
+]
 
 const objectTypes = [
   CustomImage,

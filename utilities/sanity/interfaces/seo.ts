@@ -35,6 +35,13 @@ export interface SEO {
         serviceType?: string
         areaServed?: string[]
         aggregateRating?: { ratingValue: number; reviewCount: number }
+        reviews?: {
+          author: string
+          datePublished: string
+          reviewRating: number
+          reviewBody: string
+          authorImage?: { asset: { url: string } }
+        }[]
       }
     | {
         _type: 'seoLocation'
@@ -50,6 +57,13 @@ export interface SEO {
         geoCoordinates?: { latitude: number; longitude: number }
         officeHours?: { days: string[]; opens: string; closes: string }[]
         areaServed?: string[]
+        reviews?: {
+          author: string
+          datePublished: string
+          reviewRating: number
+          reviewBody: string
+          authorImage?: { asset: { url: string } }
+        }[]
       }
   >
 

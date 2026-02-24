@@ -68,14 +68,38 @@ function buildEntity(entityData: any): any {
           '@type': 'Place',
           name: area
         })),
-        aggregateRating: entityData.aggregateRating
-          ? {
-              '@type': 'AggregateRating',
-              ratingValue: entityData.aggregateRating.ratingValue,
-              reviewCount: entityData.aggregateRating.reviewCount,
-              bestRating: 5
-            }
-          : undefined,
+        aggregateRating:
+          entityData.reviews?.length > 0
+            ? {
+                '@type': 'AggregateRating',
+                ratingValue: (
+                  entityData.reviews.reduce(
+                    (acc: number, r: any) => acc + r.reviewRating,
+                    0
+                  ) / entityData.reviews.length
+                ).toFixed(1),
+                reviewCount: entityData.reviews.length,
+                bestRating: 5
+              }
+            : entityData.aggregateRating
+              ? {
+                  '@type': 'AggregateRating',
+                  ratingValue: entityData.aggregateRating.ratingValue,
+                  reviewCount: entityData.aggregateRating.reviewCount,
+                  bestRating: 5
+                }
+              : undefined,
+        review: entityData.reviews?.map((r: any) => ({
+          '@type': 'Review',
+          author: { '@type': 'Person', name: r.author },
+          datePublished: r.datePublished,
+          reviewBody: r.reviewBody,
+          reviewRating: {
+            '@type': 'Rating',
+            ratingValue: r.reviewRating,
+            bestRating: 5
+          }
+        })),
         offers: entityData.priceRange
           ? {
               '@type': 'Offer',
@@ -95,6 +119,31 @@ function buildEntity(entityData: any): any {
         areaServed: entityData.areaServed?.map((area: string) => ({
           '@type': 'AdministrativeArea',
           name: area
+        })),
+        aggregateRating:
+          entityData.reviews?.length > 0
+            ? {
+                '@type': 'AggregateRating',
+                ratingValue: (
+                  entityData.reviews.reduce(
+                    (acc: number, r: any) => acc + r.reviewRating,
+                    0
+                  ) / entityData.reviews.length
+                ).toFixed(1),
+                reviewCount: entityData.reviews.length,
+                bestRating: 5
+              }
+            : undefined,
+        review: entityData.reviews?.map((r: any) => ({
+          '@type': 'Review',
+          author: { '@type': 'Person', name: r.author },
+          datePublished: r.datePublished,
+          reviewBody: r.reviewBody,
+          reviewRating: {
+            '@type': 'Rating',
+            ratingValue: r.reviewRating,
+            bestRating: 5
+          }
         })),
         address: entityData.address
           ? {
