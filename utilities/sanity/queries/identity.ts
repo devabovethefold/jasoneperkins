@@ -7,6 +7,7 @@ export const identity = `
       _id
       _type
       name
+      shortName
       logo {
         _type
         asset {
@@ -19,14 +20,60 @@ export const identity = `
         caption
         cdnUrl
       }
-      email
-      phone
-      address
-      officeHours {
-        days
-        opens
-        closes
+      mainLocation {
+        _type
+        name
+        telephone
+        email
+        address {
+          streetAddress
+          addressLocality
+          addressRegion
+          postalCode
+          addressCountry
+        }
+        geoCoordinates {
+          latitude
+          longitude
+        }
+        officeHours {
+          days
+          opens
+          closes
+        }
+        areaServed
+        reviews {
+          author
+          datePublished
+          reviewRating
+          reviewBody
+          authorImage { asset { url } }
+        }
       }
+      otherLocations {
+        _type
+        name
+        telephone
+        email
+        address {
+          streetAddress
+          addressLocality
+          addressRegion
+          postalCode
+          addressCountry
+        }
+        geoCoordinates {
+          latitude
+          longitude
+        }
+        officeHours {
+          days
+          opens
+          closes
+        }
+        areaServed
+      }
+      email
       socials {
         _type
         bluesky
@@ -41,15 +88,6 @@ export const identity = `
         twitter
         youtube
       }
-      areaServed
-      priceRange
-      reviews {
-        author
-        datePublished
-        reviewRating
-        reviewBody
-        authorImage { asset { url } }
-      }
     }
   }
 `
@@ -62,10 +100,10 @@ export async function fetchIdentity(): Promise<Identity> {
     if (!identityData) {
       console.warn('No identity found')
       return {
-        _type: 'Identity',
+        _type: 'identity',
         name: 'Business Name',
         logo: {
-          _type: 'CustomImage',
+          _type: 'customImage',
           asset: {
             _id: '',
             url: '',
@@ -76,16 +114,27 @@ export async function fetchIdentity(): Promise<Identity> {
           caption: '',
           cdnUrl: ''
         },
+        mainLocation: {
+          _type: 'seoLocation',
+          name: 'Main Office',
+          telephone: '555-555-5555',
+          email: 'info@email.org',
+          address: {
+            streetAddress: '123 Main St',
+            addressLocality: 'Anytown',
+            addressRegion: 'ST',
+            postalCode: '12345',
+            addressCountry: 'USA'
+          },
+          officeHours: [
+            {
+              days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+              opens: '08:00',
+              closes: '17:30'
+            }
+          ]
+        },
         email: 'info@email.org',
-        phone: '555-555-5555',
-        address: '123 Main St, Anytown, USA',
-        officeHours: [
-          {
-            days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
-            opens: '08:00',
-            closes: '17:30'
-          }
-        ],
         socials: {
           bluesky: '',
           facebook: '',
@@ -98,9 +147,7 @@ export async function fetchIdentity(): Promise<Identity> {
           tiktok: '',
           twitter: '',
           youtube: ''
-        },
-        areaServed: [],
-        priceRange: ''
+        }
       }
     }
 

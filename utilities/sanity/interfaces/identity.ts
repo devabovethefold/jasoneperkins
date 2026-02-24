@@ -1,27 +1,14 @@
 import type { CustomImage } from '@interfaces/customImage'
 import type { Socials } from '@interfaces/social'
+import type { SeoLocation } from '@interfaces/seoLocation'
 
 export interface Identity {
-  _type: 'Identity'
+  _type: 'identity'
   name: string
   shortName?: string
   logo: CustomImage
-  email: string
-  phone: string
-  address: string
-  officeHours?: {
-    days?: string[]
-    opens?: string
-    closes?: string
-  }[]
+  mainLocation?: SeoLocation
+  otherLocations?: SeoLocation[]
+  email?: string
   socials: Socials
-  areaServed?: string[]
-  priceRange?: string
-  reviews?: {
-    author: string
-    datePublished: string
-    reviewRating: number
-    reviewBody: string
-    authorImage?: { asset: { url: string } }
-  }[]
 }

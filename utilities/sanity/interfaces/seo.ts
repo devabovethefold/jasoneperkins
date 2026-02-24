@@ -1,3 +1,13 @@
+import type { SeoPerson } from './seoPerson'
+import type { SeoService } from './seoService'
+import type { SeoLocation } from './seoLocation'
+import type { SeoFaq } from './seoFaq'
+import type { SeoReview } from './seoReview'
+import type { SeoEvent } from './seoEvent'
+import type { SeoProject } from './seoProject'
+import type { SeoJob } from './seoJob'
+import type { SeoProduct } from './seoProduct'
+
 export interface SEO {
   _type: 'seo'
   metaTitle: string
@@ -15,56 +25,15 @@ export interface SEO {
 
   // Page Entities (Graph JSON-LD)
   pageEntities?: Array<
-    | {
-        _type: 'seoPerson'
-        name: string
-        jobTitle?: string
-        description?: string
-        image?: { asset: { url: string } }
-        sameAs?: string[]
-        knowsAbout?: string[]
-        worksFor?: string
-        awards?: string[]
-      }
-    | {
-        _type: 'seoService'
-        name: string
-        description?: string
-        priceRange?: string
-        image?: { asset: { url: string } }
-        serviceType?: string
-        areaServed?: string[]
-        aggregateRating?: { ratingValue: number; reviewCount: number }
-        reviews?: {
-          author: string
-          datePublished: string
-          reviewRating: number
-          reviewBody: string
-          authorImage?: { asset: { url: string } }
-        }[]
-      }
-    | {
-        _type: 'seoLocation'
-        name: string
-        telephone?: string
-        address?: {
-          streetAddress?: string
-          addressLocality?: string
-          addressRegion?: string
-          postalCode?: string
-          addressCountry?: string
-        }
-        geoCoordinates?: { latitude: number; longitude: number }
-        officeHours?: { days: string[]; opens: string; closes: string }[]
-        areaServed?: string[]
-        reviews?: {
-          author: string
-          datePublished: string
-          reviewRating: number
-          reviewBody: string
-          authorImage?: { asset: { url: string } }
-        }[]
-      }
+    | SeoPerson
+    | SeoService
+    | SeoLocation
+    | SeoFaq
+    | SeoReview
+    | SeoEvent
+    | SeoProject
+    | SeoJob
+    | SeoProduct
   >
 
   // Product, Job & Offer Info

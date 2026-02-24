@@ -57,6 +57,7 @@ export const seoFragment = `
         _type
         name
         telephone
+        email
         address {
           streetAddress
           addressLocality
@@ -81,6 +82,59 @@ export const seoFragment = `
           reviewBody
           authorImage { asset { url } }
         }
+      }
+      ... on SeoFaq {
+        _type
+        question
+        answer
+      }
+      ... on SeoReview {
+        _type
+        author
+        reviewRating
+        reviewBody
+        itemReviewed
+        datePublished
+      }
+      ... on SeoEvent {
+        _type
+        name
+        startDate
+        endDate
+        description
+        location
+        performer
+        image { asset { url } }
+      }
+      ... on SeoProject {
+        _type
+        name
+        client
+        category
+        description
+        completionDate
+        image { asset { url } }
+        url
+      }
+      ... on SeoJob {
+        _type
+        title
+        description
+        employmentType
+        salary
+        location
+        datePosted
+        validThrough
+      }
+      ... on SeoProduct {
+        _type
+        name
+        description
+        sku
+        brand
+        price
+        currency
+        image { asset { url } }
       }
     }
 

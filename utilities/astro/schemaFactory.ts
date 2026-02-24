@@ -116,6 +116,7 @@ function buildEntity(entityData: any): any {
         '@id': entityId,
         name: entityData.name,
         telephone: entityData.telephone,
+        email: entityData.email,
         areaServed: entityData.areaServed?.map((area: string) => ({
           '@type': 'AdministrativeArea',
           name: area
@@ -167,6 +168,76 @@ function buildEntity(entityData: any): any {
           })
         )
       }
+    case 'seoFaq':
+      return {
+        '@type': 'Question',
+        name: entityData.question,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: entityData.answer
+        }
+      }
+    case 'seoReview':
+      return {
+        '@type': 'Review',
+        author: { '@type': 'Person', name: entityData.author },
+        reviewRating: {
+          '@type': 'Rating',
+          ratingValue: entityData.reviewRating,
+          bestRating: 5
+        },
+        reviewBody: entityData.reviewBody,
+        itemReviewed: entityData.itemReviewed
+          ? { '@type': 'Thing', name: entityData.itemReviewed }
+          : undefined,
+        datePublished: entityData.datePublished
+      }
+    case 'seoEvent':
+      return {
+        '@type': 'Event',
+        name: entityData.name,
+        startDate: entityData.startDate,
+        endDate: entityData.endDate,
+        description: entityData.description,
+        location: { '@type': 'Place', name: entityData.location },
+        performer: { '@type': 'Organization', name: entityData.performer },
+        image: entityData.image?.asset?.url
+      }
+    case 'seoProject':
+      return {
+        '@type': 'CreativeWork',
+        name: entityData.name,
+        description: entityData.description,
+        genre: entityData.category,
+        datePublished: entityData.completionDate,
+        image: entityData.image?.asset?.url,
+        url: entityData.url
+      }
+    case 'seoJob':
+      return {
+        '@type': 'JobPosting',
+        title: entityData.title,
+        description: entityData.description,
+        employmentType: entityData.employmentType,
+        baseSalary: entityData.salary,
+        jobLocation: { '@type': 'Place', name: entityData.location },
+        datePosted: entityData.datePosted,
+        validThrough: entityData.validThrough
+      }
+    case 'seoProduct':
+      return {
+        '@type': 'Product',
+        name: entityData.name,
+        description: entityData.description,
+        sku: entityData.sku,
+        brand: { '@type': 'Brand', name: entityData.brand },
+        offers: {
+          '@type': 'Offer',
+          price: entityData.price,
+          priceCurrency: entityData.currency
+        },
+        image: entityData.image?.asset?.url
+      }
     default:
       return null
   }
@@ -191,38 +262,40 @@ export function generateSchema(data: SEO, identity?: Identity): any {
   // 2. Add Identity (Organization/LocalBusiness) to the Graph
   if (identity) {
     const identityId = `${baseDomain}/#identity`
+    const loc = identity.mainLocation
     const orgEntity: any = {
       '@type': 'LocalBusiness',
       '@id': identityId,
       name: identity.name,
       url: baseDomain,
       logo: identity.logo?.asset?.url,
-      email: identity.email,
-      telephone: identity.phone,
-      address: {
-        '@type': 'PostalAddress',
-        streetAddress: identity.address // Identity currently uses a string here
-      },
-      priceRange: identity.priceRange,
-      areaServed: identity.areaServed?.map((area) => ({
+      email: identity.email || loc?.email,
+      telephone: loc?.telephone,
+      address: loc?.address
+        ? {
+            '@type': 'PostalAddress',
+            ...loc.address
+          }
+        : undefined,
+      areaServed: loc?.areaServed?.map((area) => ({
         '@type': 'AdministrativeArea',
         name: area
       })),
       aggregateRating:
-        (identity.reviews?.length || 0) > 0
+        (loc?.reviews?.length || 0) > 0
           ? {
               '@type': 'AggregateRating',
               ratingValue: (
-                identity.reviews!.reduce(
+                loc!.reviews!.reduce(
                   (acc: number, r: any) => acc + r.reviewRating,
                   0
-                ) / identity.reviews!.length
+                ) / loc!.reviews!.length
               ).toFixed(1),
-              reviewCount: identity.reviews!.length,
+              reviewCount: loc!.reviews!.length,
               bestRating: 5
             }
           : undefined,
-      review: identity.reviews?.map((r: any) => ({
+      review: loc?.reviews?.map((r: any) => ({
         '@type': 'Review',
         author: { '@type': 'Person', name: r.author },
         datePublished: r.datePublished,
