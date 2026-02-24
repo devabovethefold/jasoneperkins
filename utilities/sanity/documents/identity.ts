@@ -9,13 +9,6 @@ export default defineType({
     { name: 'contact', title: 'Contact Details' },
     { name: 'socials', title: 'Socials Media Links' }
   ],
-  fieldsets: [
-    {
-      name: 'deprecated',
-      title: 'Deprecated (Old Contact Info)',
-      options: { collapsible: true, collapsed: true }
-    }
-  ],
   fields: [
     defineField({
       name: 'name',
@@ -67,63 +60,10 @@ export default defineType({
       validation: (Rule) => Rule.email()
     }),
     defineField({
-      name: 'phone',
-      title: 'Phone Number (Legacy)',
-      type: 'string',
-      group: 'contact',
-      fieldset: 'deprecated',
-      validation: (Rule) =>
-        Rule.regex(/^[0-9+\-\s()]+$/, {
-          name: 'phone number'
-        }).warning('Use only digits, spaces, +, -, and parentheses')
-    }),
-    defineField({
-      name: 'address',
-      title: 'Physical Address (Legacy)',
-      type: 'text',
-      rows: 3,
-      group: 'contact',
-      fieldset: 'deprecated'
-    }),
-    defineField({
-      name: 'officeHours',
-      title: 'Office Hours (Legacy)',
-      type: 'array',
-      group: 'contact',
-      fieldset: 'deprecated',
-      description:
-        'Granular business hours for Schema.org LocalBusiness indexing.',
-      of: [{ type: 'hours' }]
-    }),
-    defineField({
       name: 'socials',
       title: 'Socials',
       type: 'socials',
       group: 'socials'
-    }),
-    defineField({
-      name: 'areaServed',
-      title: 'Primary Service Area',
-      type: 'array',
-      group: 'identity',
-      of: [{ type: 'string' }],
-      description:
-        'The main region(s) this business serves (e.g., "Northwest Arkansas").'
-    }),
-    defineField({
-      name: 'priceRange',
-      title: 'Business Price Range',
-      type: 'string',
-      group: 'identity',
-      description: 'e.g., $$, or "Budget-friendly".'
-    }),
-    defineField({
-      name: 'reviews',
-      title: 'Business Reviews',
-      type: 'array',
-      group: 'identity',
-      of: [{ type: 'review' }],
-      description: 'Testimonials for the global business entity.'
     })
   ]
 })
