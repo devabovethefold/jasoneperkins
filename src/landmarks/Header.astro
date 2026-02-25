@@ -1,43 +1,72 @@
 ---
-import {Icon} from 'astro-icon/components'
+// Components
+import { Icon } from 'astro-icon/components'
+
+// Styles
+import '@styles/landmarks/_commonHeader.css'
+
+// Data
 import navigation from '@data/navigation.json'
+
+// Types
+import type { Identity } from '@utilities/sanity/interfaces/identity'
+
+// Props
+interface Props {
+  identity: Identity
+}
+
+const { identity } = Astro.props
+const { name, logo } = identity
+
+const logoUrl = logo?.cdnUrl || logo?.asset?.url
+let logoSvg = ''
+
+if (logoUrl && logoUrl.endsWith('.svg')) {
+  const response = await fetch(logoUrl)
+  logoSvg = await response.text()
+}
 ---
 
 <header
-  class="animate-scroll animate-both animate-linear add-shadow sticky top-0 z-20">
-  <address class="content">
-    <div class="flex justify-end py-2">
-      <button
-        type="button"
-        title="Toggles light & dark"
-        aria-live="polite"
-        :aria-label="$store.theme.current"
-        @click="$store.theme.toggle($event)"
-        class="btn btn-transparent btn-0 text-2xl">
-        <Icon
-          name="line-md:sunny-outline-to-moon-loop-transition"
-          x-show="$store.theme.current === 'dark'"
-          class="text-neutral-300"
-          style="display: none;"
-        />
-        <Icon
-          name="line-md:moon-to-sunny-outline-loop-transition"
-          x-show="$store.theme.current === 'light'"
-          class="text-neutral-700"
-          style="display: none;"
-        />
-      </button>
-    </div>
+  class="animate-scroll animate-both animate-linear add-shadow content sticky top-0 z-20 gap-y-4 py-4">
+  <address class="flex items-center justify-between">
+    <button
+      type="button"
+      title="Toggles light & dark"
+      aria-live="polite"
+      :aria-label="$store.theme.current"
+      @click="$store.theme.toggle($event)"
+      class="btn btn-transparent btn-0 text-2xl">
+      <Icon
+        name="line-md:sunny-outline-to-moon-loop-transition"
+        x-show="$store.theme.current === 'dark'"
+        class="text-neutral-300"
+        style="display: none;"
+      />
+      <Icon
+        name="line-md:moon-to-sunny-outline-loop-transition"
+        x-show="$store.theme.current === 'light'"
+        class="text-neutral-700"
+        style="display: none;"
+      />
+    </button>
   </address>
-  <nav aria-label="Main" class="content">
-    <ul class="flex gap-4">
+  <nav aria-label="Main" class="flex items-center justify-between">
+    <a href="/" class="site-logo">
+      {logoSvg && <Fragment set:html={logoSvg} />}
+    </a>
+    <ul class="flex gap-8">
       {
-        navigation.main.map(item => (
+        navigation.main.map(({ url, title }) => (
           <li>
-            <a href={item.url}>{item.title}</a>
+            <a href={url} class="btn btn-transparent p-0!">
+              {title}
+            </a>
           </li>
         ))
       }
     </ul>
+    <a href="/contact" class="btn">Contact Us</a>
   </nav>
 </header>

@@ -3,12 +3,4 @@
 .btn,
 button {
   @apply cursor-pointer rounded px-4 py-1.5 font-medium not-italic no-underline;
-
-  &.btn-transparent {
-    @apply bg-transparent;
-  }
-
-  &.btn-0 {
-    @apply p-0;
-  }
 }

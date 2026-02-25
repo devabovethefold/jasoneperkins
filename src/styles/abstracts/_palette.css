@@ -16,7 +16,11 @@
   --color-primary-900: oklch(from var(--brand-seed) 0.22 c h);
   --color-primary-950: oklch(from var(--brand-seed) 0.15 c h);
 
-  --color-neutral-base: color-mix(in oklch, oklch(0.5 0 none), var(--brand-seed) 10%);
+  --color-neutral-base: color-mix(
+    in oklch,
+    oklch(0.5 0 none),
+    var(--brand-seed) 10%
+  );
   --color-success-base: color-mix(
     in oklch,
     oklch(0.65 0.15 130),
@@ -27,8 +31,22 @@
     oklch(0.75 0.15 80),
     var(--brand-seed) 10%
   );
-  --color-danger-base: color-mix(in oklch, oklch(0.6 0.18 25), var(--brand-seed) 10%);
-  --color-info-base: color-mix(in oklch, oklch(0.6 0.15 240), var(--brand-seed) 10%);
+  --color-danger-base: color-mix(
+    in oklch,
+    oklch(0.6 0.18 25),
+    var(--brand-seed) 10%
+  );
+  --color-info-base: color-mix(
+    in oklch,
+    oklch(0.6 0.15 240),
+    var(--brand-seed) 10%
+  );
+
+  /* Base Aliases for Tailwind Opacity Modifiers */
+  --color-success: var(--color-success-base);
+  --color-info: var(--color-info-base);
+  --color-warning: var(--color-warning-base);
+  --color-danger: var(--color-danger-base);
 
   --color-neutral-50: oklch(from var(--color-neutral-base) 0.98 c h);
   --color-neutral-100: oklch(from var(--color-neutral-base) 0.92 c h);

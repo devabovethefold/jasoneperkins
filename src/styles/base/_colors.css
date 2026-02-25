@@ -31,6 +31,25 @@ button {
   &:hover {
     background-color: var(--color-primary-600);
   }
+
+  &.btn-transparent {
+    @apply bg-transparent;
+    color: var(--color-content);
+
+    &:hover {
+      background-color: transparent;
+      color: var(--color-primary-600);
+    }
+  }
+
+  &.btn-success {
+    @apply bg-success;
+    color: var(--color-on-success);
+
+    &:hover {
+      background-color: var(--color-success-600);
+    }
+  }
 }
 
 details {

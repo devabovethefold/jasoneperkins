@@ -1,0 +1,10 @@
+@reference "tailwindcss";
+
+.site-logo svg {
+  @apply h-6 w-auto;
+  color: var(--color-content);
+}
+
+.site-logo svg * {
+  fill: currentColor;
+}
