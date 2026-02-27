@@ -1,5 +1,5 @@
 export interface SeoService {
-  _type: 'seoService'
+  _type: 'SeoService'
   name: string
   description?: string
   priceRange?: string

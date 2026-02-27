@@ -1,5 +1,5 @@
 export interface SeoLocation {
-  _type: 'seoLocation'
+  _type: 'SeoLocation'
   name: string
   telephone?: string
   email?: string

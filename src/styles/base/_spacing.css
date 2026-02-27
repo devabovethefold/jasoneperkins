@@ -1,0 +1,7 @@
+header:has(h2) {
+  @apply mb-8;
+}
+
+hgroup:has(h2) {
+  @apply space-y-3;
+}

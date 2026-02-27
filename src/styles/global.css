@@ -4,13 +4,14 @@
 @import './abstracts/_palette.css';
 @import './abstracts/_spacing.css';
 
+@import './themes/_client.css';
 @import './themes/_light.css';
 @import './themes/_dark.css';
-@import './themes/_client.css';
 
 @import './base/_animations.css';
 @import './base/_colors.css';
 @import './base/_content.css';
+@import './base/_spacing.css';
 @import './base/_typography.css';
 @import './base/_transitions.css';
 

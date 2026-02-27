@@ -1,0 +1,76 @@
+---
+// Layout
+import Layout from '@layouts/Common.astro'
+
+// Props
+import type { Info } from '@utilities/sanity/interfaces/info'
+import type { SEO } from '@utilities/sanity/interfaces/seo'
+
+interface Props {
+  info: Info
+  seo: SEO
+}
+
+const info: Info = {
+  _type: 'Info',
+  title: 'Struggles',
+  slug: {
+    _type: 'slug',
+    current: '/home/02-struggles'
+  },
+  publishedDate: '2026-02-26'
+}
+
+const seo: SEO = {
+  _type: 'Seo',
+  metaTitle: 'Struggles',
+  metaDescription: 'Struggles',
+  noIndex: true,
+  noFollow: true,
+  schemaType: 'WebPage'
+}
+---
+
+<Layout {info} {seo}>
+  <section>
+    <header class="relative mb-0! flex items-center gap-4">
+      <hr class="bg-link h-1 w-16" />
+      <h2 class="max-w-lg">
+        Lorem ipsum dolor sit amet consectetur adipisicing elit.
+      </h2>
+      <div class="bg-muted absolute top-4 right-4 size-10"></div>
+      <div class="bg-info-base absolute top-0 right-0 size-10"></div>
+    </header>
+    <div class="grid gap-4 lg:grid-cols-3 lg:grid-rows-[auto_auto]">
+      <div
+        class="bg-muted aspect-2/1 md:aspect-video lg:row-span-2 lg:aspect-5/6">
+      </div>
+      <p class="lg:col-span-2">
+        Lorem ipsum dolor sit amet consectetur adipisicing elit. Neque
+        architecto at doloribus aut veniam ducimus hic ab ratione, eveniet
+        laudantium laborum? Molestiae a esse sed voluptatem cumque magni autem
+        veritatis, dignissimos maiores illo numquam enim voluptates unde placeat
+        porro corporis labore tempore adipisci dolorem! Quod perferendis tempore
+        sint magnam ducimus?
+      </p>
+      <div>
+        <svg viewBox="0 0 100 100" width="160" height="160">
+          <path
+            id="circlePath"
+            d="M 50, 50 m -32, 0 a 32,32 0 1,1 64,0 a 32,32 0 1,1 -64,0"
+            fill="#ccc">
+          </path>
+          <text font-family="sans-serif" font-size="8">
+            <textPath href="#circlePath">
+              <tspan dy="-4">
+                lorem ipsum dolor sit amet consectetur adipisicing elit. Neque
+                architecto at doloribus aut?
+              </tspan>
+            </textPath>
+          </text>
+        </svg>
+      </div>
+      <div class="bg-muted aspect-2/1 md:aspect-video"></div>
+    </div>
+  </section>
+</Layout>

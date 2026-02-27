@@ -1,0 +1,99 @@
+---
+// Layout
+import Layout from '@layouts/Common.astro'
+
+// Props
+import type { Info } from '@utilities/sanity/interfaces/info'
+import type { SEO } from '@utilities/sanity/interfaces/seo'
+
+interface Props {
+  info: Info
+  seo: SEO
+}
+
+const info: Info = {
+  _type: 'Info',
+  title: 'Features',
+  slug: {
+    _type: 'slug',
+    current: '/home/08-features'
+  },
+  publishedDate: '2026-02-26'
+}
+
+const seo: SEO = {
+  _type: 'Seo',
+  metaTitle: 'Features',
+  metaDescription: 'Features',
+  noIndex: true,
+  noFollow: true,
+  schemaType: 'WebPage'
+}
+---
+
+<Layout {info} {seo}>
+  <section class="grid-cols-content-1/3! bg-surface items-center">
+    <div class="half">
+      <header>
+        <hgroup>
+          <h2>Not Your Boring Travel Agent</h2>
+          <p>
+            We help couples and solo travelers find adventure, culture, and
+            connection in the world's most incredible destinations.
+          </p>
+        </hgroup>
+      </header>
+      <button type="button" class="lg:mt-12">Book a Seat</button>
+    </div>
+    <div class="half flex flex-col gap-2 md:flex-row">
+      <div
+        class="bg-muted flex h-32 w-full items-end justify-end p-6 text-white md:h-70">
+        Feature 1
+      </div>
+      <div
+        class="bg-muted flex h-32 w-full items-end justify-end p-6 text-white md:h-63 lg:mt-23">
+        Feature 2
+      </div>
+      <div
+        class="bg-muted flex h-32 w-full items-end justify-end p-6 text-white md:h-56 lg:mt-14">
+        Feature 3
+      </div>
+    </div>
+  </section>
+  <section class="gap-y-0!">
+    <header class="grid-cols grid gap-2 lg:grid-cols-[1fr_20rem]">
+      <h2>Not Your Boring Travel Agent</h2>
+      <p class="row-span-2">
+        We help couples and solo travelers find adventure, culture, and
+        connection in the world's most incredible destinations.
+      </p>
+      <button type="button">Lorem Ipsum</button>
+    </header>
+    <div class="flex flex-col gap-4 md:flex-row">
+      <div
+        class="bg-muted flex h-50 flex-5 flex-col justify-between p-6 text-white">
+        <h3>Lorem Ipsum Dolor Sit Amet</h3>
+        <p class="text-xs">
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do
+          eiusmod tempor incididunt ut labore et dolore magna aliqua.
+        </p>
+      </div>
+      <div
+        class="bg-muted flex h-50 flex-3 flex-col justify-between p-6 text-white">
+        <h3>Lorem Ipsum Dolor Sit Amet</h3>
+        <p class="text-xs">
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do
+          eiusmod tempor incididunt ut labore et dolore magna aliqua.
+        </p>
+      </div>
+      <div
+        class="bg-muted flex h-50 flex-3 flex-col justify-between p-6 text-white">
+        <h3>Lorem Ipsum Dolor Sit Amet</h3>
+        <p class="text-xs">
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do
+          eiusmod tempor incididunt ut labore et dolore magna aliqua.
+        </p>
+      </div>
+    </div>
+  </section>
+</Layout>

@@ -1,11 +1,12 @@
 @theme {
+  --spacing: 0.25rem;
   --spacing-content-block: clamp(2rem, -1rem + 7.5vw, 5rem);
   --spacing-hero: clamp(12.5rem, 0rem + 31.25vw, 25rem);
   --spacing-header-height: 132px;
 
   --gap-count: 7;
   --gap-width: clamp(0.5rem, -1rem + 3.75vw, 2rem);
-  --gap-total: var(--gap-count) * var(--gap-width);
+  --gap-total: calc(var(--gap-count) * var(--gap-width));
 
   --content-max: 62.5rem;
   --content-width: min(

@@ -1,5 +1,5 @@
 export interface SeoProject {
-  _type: 'seoProject'
+  _type: 'SeoProject'
   name: string
   client?: string
   category?: string

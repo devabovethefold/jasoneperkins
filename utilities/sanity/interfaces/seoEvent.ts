@@ -1,5 +1,5 @@
 export interface SeoEvent {
-  _type: 'seoEvent'
+  _type: 'SeoEvent'
   name: string
   startDate: string
   endDate?: string

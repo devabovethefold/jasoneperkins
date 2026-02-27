@@ -1,5 +1,5 @@
 export interface SeoPerson {
-  _type: 'seoPerson'
+  _type: 'SeoPerson'
   name: string
   jobTitle?: string
   description?: string

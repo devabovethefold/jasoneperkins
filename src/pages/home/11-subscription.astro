@@ -1,0 +1,36 @@
+---
+// Layout
+import Layout from '@layouts/Common.astro'
+
+// Props
+import type { Info } from '@utilities/sanity/interfaces/info'
+import type { SEO } from '@utilities/sanity/interfaces/seo'
+
+interface Props {
+  info: Info
+  seo: SEO
+}
+
+const info: Info = {
+  _type: 'Info',
+  title: 'Subscription',
+  slug: {
+    _type: 'slug',
+    current: '/home/11-subscription'
+  },
+  publishedDate: '2026-02-26'
+}
+
+const seo: SEO = {
+  _type: 'Seo',
+  metaTitle: 'Subscription',
+  metaDescription: 'Subscription',
+  noIndex: true,
+  noFollow: true,
+  schemaType: 'WebPage'
+}
+---
+
+<Layout {info} {seo}>
+  <section><p>Hello</p></section>
+</Layout>

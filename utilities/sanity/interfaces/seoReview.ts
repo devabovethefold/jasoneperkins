@@ -1,5 +1,5 @@
 export interface SeoReview {
-  _type: 'seoReview'
+  _type: 'SeoReview'
   author: string
   reviewRating: number
   reviewBody: string

@@ -1,5 +1,5 @@
 export interface SeoFaq {
-  _type: 'seoFaq'
+  _type: 'SeoFaq'
   question: string
   answer: string
 }

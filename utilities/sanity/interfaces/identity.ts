@@ -3,7 +3,7 @@ import type { Socials } from '@interfaces/social'
 import type { SeoLocation } from '@interfaces/seoLocation'
 
 export interface Identity {
-  _type: 'identity'
+  _type: 'Identity'
   name: string
   shortName?: string
   logo: CustomImage

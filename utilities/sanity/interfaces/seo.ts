@@ -9,7 +9,7 @@ import type { SeoJob } from './seoJob'
 import type { SeoProduct } from './seoProduct'
 
 export interface SEO {
-  _type: 'seo'
+  _type: 'Seo'
   metaTitle: string
   metaDescription: string
   breadcrumbsTitle?: string

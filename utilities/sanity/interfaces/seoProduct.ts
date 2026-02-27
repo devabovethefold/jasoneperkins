@@ -1,5 +1,5 @@
 export interface SeoProduct {
-  _type: 'seoProduct'
+  _type: 'SeoProduct'
   name: string
   description?: string
   sku?: string

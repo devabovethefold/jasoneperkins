@@ -1,5 +1,5 @@
 export interface SeoJob {
-  _type: 'seoJob'
+  _type: 'SeoJob'
   title: string
   description: string
   employmentType?: string

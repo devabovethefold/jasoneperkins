@@ -1,5 +1,5 @@
 export interface CustomImage {
-  _type: 'customImage'
+  _type: 'CustomImage'
   asset: {
     _id: string
     url?: string

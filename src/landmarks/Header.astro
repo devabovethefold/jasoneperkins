@@ -29,15 +29,15 @@ if (logoUrl && logoUrl.endsWith('.svg')) {
 ---
 
 <header
-  class="animate-scroll animate-both animate-linear add-shadow content sticky top-0 z-20 gap-y-4 py-4">
-  <address class="flex items-center justify-between">
+  class="animate-scroll animate-both animate-linear add-shadow content bg-page sticky top-0 z-20 gap-y-4 py-4">
+  <address class="flex items-center justify-end">
     <button
       type="button"
       title="Toggles light & dark"
       aria-live="polite"
       :aria-label="$store.theme.current"
       @click="$store.theme.toggle($event)"
-      class="btn btn-transparent btn-0 text-2xl">
+      class="btn btn-transparent p-0! text-2xl">
       <Icon
         name="line-md:sunny-outline-to-moon-loop-transition"
         x-show="$store.theme.current === 'dark'"

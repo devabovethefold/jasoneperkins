@@ -2,5 +2,5 @@
 
 .btn,
 button {
-  @apply cursor-pointer rounded px-4 py-1.5 font-medium not-italic no-underline;
+  @apply w-fit cursor-pointer rounded px-4 py-1.5 font-medium not-italic no-underline;
 }
