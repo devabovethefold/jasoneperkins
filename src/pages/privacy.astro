@@ -5,195 +5,67 @@ import Layout from '@layouts/Common.astro'
 import '@styles/pages/privacy.css'
 
 const info = {
-  title: 'Privacy Policy'
-}
+  _type: 'Info',
+  title: 'Privacy Policy',
+  slug: { _type: 'slug', current: 'privacy' },
+  publishedDate: new Date().toISOString().split('T')[0]
+} as const
 
 const seo = {
-  title: 'Privacy Policy'
-}
+  _type: 'Seo',
+  metaTitle: 'Privacy Policy',
+  metaDescription: 'Privacy Policy',
+  noIndex: false,
+  noFollow: false,
+  schemaType: 'WebPage'
+} as const
 ---
 
 <Layout {info} {seo}>
   <div class="content">
     <p>
-      Welcome to [Your Learning Center Name]. We are committed to protecting the
-      privacy and security of the children in our care and their families. This
-      Privacy Policy explains how we collect, use, share, and protect your
-      personal information.
+      Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod
+      tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim
+      veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea
+      commodo consequat.
     </p>
   </div>
 
-  <section aria-labelledby="heading-1" class="prose">
+  <section aria-labelledby="heading-1">
     <header>
-      <h2 id="heading-1">1. Information We Collect</h2>
+      <h2 id="heading-1">Lorem Ipsum 1</h2>
     </header>
     <p>
-      To provide a safe and enriching educational environment, we collect the
-      following types of information:
+      Duis aute irure dolor in reprehenderit in voluptate velit esse cillum
+      dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non
+      proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
     </p>
     <ul>
-      <li>
-        <strong>Child Information:</strong> Name, date of birth, enrollment dates,
-        attendance records, developmental assessments, and behavioral notes.
-      </li>
-      <li>
-        <strong>Health & Medical Information:</strong> Medical history, allergies,
-        dietary restrictions, immunization records, and pediatrician contact details.
-      </li>
-      <li>
-        <strong>Parent/Guardian Information:</strong> Names, home addresses, email
-        addresses, phone numbers, and billing/payment information.
-      </li>
-      <li>
-        <strong>Emergency Contacts:</strong> Names, phone numbers, and relationships
-        of authorized pick-up persons and emergency contacts.
-      </li>
-      <li>
-        <strong>Media:</strong> Photographs, audio, and video recordings of children
-        participating in center activities (only with explicit, separate written consent).
-      </li>
+      <li><strong>Lorem:</strong> Ipsum dolor sit amet, consectetur.</li>
+      <li><strong>Consectetur:</strong> Adipiscing elit sed do.</li>
+      <li><strong>Eiusmod:</strong> Tempor incididunt ut labore et.</li>
     </ul>
   </section>
 
   <section aria-labelledby="heading-2">
     <header>
-      <h2 id="heading-2">2. How We Collect Information</h2>
+      <h2 id="heading-2">Lorem Ipsum 2</h2>
     </header>
-    <p>We collect information directly from you through:</p>
-    <ul class="list-disc">
-      <li>Enrollment and registration forms.</li>
-      <li>Medical and emergency contact forms.</li>
-      <li>Direct communication (emails, phone calls, in-person meetings).</li>
-      <li>Our website or parent-communication app (if applicable).</li>
-    </ul>
+    <p>
+      Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut
+      aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in
+      voluptate velit esse cillum dolore eu fugiat nulla pariatur.
+    </p>
   </section>
 
   <section aria-labelledby="heading-3">
     <header>
-      <h2 id="heading-3">3. How We Use Your Information</h2>
+      <h2 id="heading-3">Lorem Ipsum 3</h2>
     </header>
     <p>
-      We use the collected information strictly for the operation of our
-      learning center, including:
+      Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium
+      doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo
+      inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo.
     </p>
-    <ul class="list-disc">
-      <li>
-        <strong>Child Safety & Care:</strong> Administering daily care, managing health
-        emergencies, and ensuring children are only released to authorized individuals.
-      </li>
-      <li>
-        <strong>Education & Development:</strong> Tracking developmental milestones,
-        planning curriculum, and communicating progress with parents.
-      </li>
-      <li>
-        <strong>Administration:</strong> Processing payments, managing enrollment,
-        and sending important updates (e.g., center closures, newsletters).
-      </li>
-      <li>
-        <strong>Legal Compliance:</strong> Fulfilling state licensing requirements
-        and health department regulations.
-      </li>
-    </ul>
-  </section>
-
-  <section aria-labelledby="heading-4">
-    <header>
-      <h2 id="heading-4">4. Information Sharing and Disclosure</h2>
-    </header>
-    <p>
-      <strong>
-        We do not sell or rent your personal information to third parties.
-      </strong> We only share information under the following circumstances:
-    </p>
-    <ul class="list-disc">
-      <li>
-        <strong>Internal Staff:</strong> Teachers and staff have access to information
-        solely on a "need-to-know" basis to care for your child safely.
-      </li>
-      <li>
-        <strong>Service Providers:</strong> We may use secure third-party platforms
-        for billing or parent communication. These providers are strictly bound to
-        protect your data.
-      </li>
-      <li>
-        <strong>Emergencies:</strong> In a medical emergency, we will share necessary
-        health information with first responders or medical personnel.
-      </li>
-      <li>
-        <strong>Legal Requirements:</strong> We will disclose information if required
-        by law, court order, or state childcare licensing agencies.
-      </li>
-    </ul>
-  </section>
-
-  <section aria-labelledby="heading-5">
-    <header>
-      <h2 id="heading-5">5. Data Security and Storage</h2>
-    </header>
-    <p>We take the security of your family's data very seriously.</p>
-    <ul class="list-disc">
-      <li>
-        <strong>Physical Records:</strong> Hard copies of sensitive information are
-        kept in locked filing cabinets accessible only to authorized administrative
-        staff.
-      </li>
-      <li>
-        <strong>Digital Records:</strong> Electronic data is stored on secure, password-protected
-        systems with restricted access.
-      </li>
-      <li>
-        <strong>Retention:</strong> We retain child and family records only for as
-        long as necessary to fulfill the purposes outlined in this policy or as required
-        by state childcare retention laws.
-      </li>
-    </ul>
-  </section>
-
-  <section aria-labelledby="heading-6">
-    <header>
-      <h2 id="heading-6">6. Your Rights and Choices</h2>
-    </header>
-    <p>As a parent or legal guardian, you have the right to:</p>
-    <ul class="list-disc">
-      <li>
-        <strong>Review Records:</strong> Request to see your child's educational and
-        health records at any time.
-      </li>
-      <li>
-        <strong>Update Information:</strong> Correct or update your contact details,
-        emergency contacts, or your child's medical information.
-      </li>
-      <li>
-        <strong>Withdraw Media Consent:</strong> Opt-out of having your child’s photo
-        or video used in internal communications or marketing at any time.
-      </li>
-    </ul>
-  </section>
-
-  <section aria-labelledby="heading-7">
-    <header>
-      <h2 id="heading-7">7. Changes to This Privacy Policy</h2>
-    </header>
-    <p>
-      We may update this policy periodically to reflect changes in our practices
-      or legal requirements. We will notify you of any significant changes via
-      email or a notice posted at the center before the changes take effect.
-    </p>
-  </section>
-
-  <section aria-labelledby="heading-8">
-    <header>
-      <h2 id="heading-8">8. Contact Us</h2>
-    </header>
-    <p>
-      If you have any questions or concerns about this Privacy Policy or how
-      your data is handled, please contact us at:
-    </p>
-    <ul class="list-disc">
-      <li><strong>Email:</strong> [Email Address]</li>
-      <li><strong>Phone:</strong> [Phone Number]</li>
-      <li><strong>Address:</strong> [Physical Address]</li>
-      <li><strong>Director/Privacy Officer:</strong> [Name]</li>
-    </ul>
   </section>
 </Layout>

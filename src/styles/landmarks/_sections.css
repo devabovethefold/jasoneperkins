@@ -4,5 +4,5 @@
 @import '../base/_content.css';
 
 section {
-  @apply py-content content grid justify-start gap-y-6;
+  @apply py-content content grid justify-start;
 }

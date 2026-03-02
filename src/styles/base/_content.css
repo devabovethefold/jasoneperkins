@@ -1,7 +1,7 @@
 @reference "tailwindcss";
 
 @utility gap-content {
-  @apply gap-(--gap-width);
+  @apply gap-x-(--gap-width);
 }
 
 @utility py-content {

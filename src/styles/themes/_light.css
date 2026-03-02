@@ -1,4 +1,4 @@
-[data-theme='dark'] {
+[data-theme='light'] {
   --color-page: var(--color-neutral-50);
   --color-surface: oklch(1 0 none);
   --color-surface-hover: var(--color-neutral-100);

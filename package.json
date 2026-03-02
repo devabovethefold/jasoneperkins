@@ -48,6 +48,7 @@
   },
   "devDependencies": {
     "@iconify-json/line-md": "^1.2.14",
+    "@iconify-json/lucide": "^1.2.94",
     "@tailwindcss/typography": "^0.5.19",
     "astro-icon": "^1.1.5"
   }

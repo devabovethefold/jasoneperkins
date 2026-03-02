@@ -32,17 +32,47 @@ const seo: SEO = {
 ---
 
 <Layout {info} {seo}>
+  <section class="grid-cols-content-1/3!">
+    <div class="half">
+      <header>
+        <h2>Burgers</h2>
+      </header>
+      <p>
+        Welcome to Burger Bliss, where we take your cravings to a whole new
+        level! Our mouthwatering burgers are made from 100% beef and are served
+        on freshly baked buns.
+      </p>
+    </div>
+    <div class="half flex flex-col gap-4 md:flex-row">
+      {
+        [1, 2, 3].map(() => (
+          <div class="tile bg-muted/10 flex aspect-3/1 w-full items-center justify-center rounded-3xl border-none md:aspect-square">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="text-muted/40 size-1/3">
+              <rect width="18" height="18" x="3" y="3" rx="2" ry="2" />
+              <circle cx="9" cy="9" r="2" />
+              <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" />
+            </svg>
+          </div>
+        ))
+      }
+    </div>
+  </section>
   <section class="grid-cols-content-1/3! bg-surface items-center">
     <div class="half">
       <header>
-        <hgroup>
-          <h2>Not Your Boring Travel Agent</h2>
-          <p>
-            We help couples and solo travelers find adventure, culture, and
-            connection in the world's most incredible destinations.
-          </p>
-        </hgroup>
+        <h2>Not Your Boring Travel Agent</h2>
       </header>
+      <p>
+        We help couples and solo travelers find adventure, culture, and
+        connection in the world's most incredible destinations.
+      </p>
       <button type="button" class="lg:mt-12">Book a Seat</button>
     </div>
     <div class="half flex flex-col gap-2 md:flex-row">
@@ -72,7 +102,9 @@ const seo: SEO = {
     <div class="flex flex-col gap-4 md:flex-row">
       <div
         class="bg-muted flex h-50 flex-5 flex-col justify-between p-6 text-white">
-        <h3>Lorem Ipsum Dolor Sit Amet</h3>
+        <header>
+          <h3>Lorem Ipsum Dolor Sit Amet</h3>
+        </header>
         <p class="text-xs">
           Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do
           eiusmod tempor incididunt ut labore et dolore magna aliqua.
@@ -80,7 +112,9 @@ const seo: SEO = {
       </div>
       <div
         class="bg-muted flex h-50 flex-3 flex-col justify-between p-6 text-white">
-        <h3>Lorem Ipsum Dolor Sit Amet</h3>
+        <header>
+          <h3>Lorem Ipsum Dolor Sit Amet</h3>
+        </header>
         <p class="text-xs">
           Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do
           eiusmod tempor incididunt ut labore et dolore magna aliqua.
@@ -88,11 +122,77 @@ const seo: SEO = {
       </div>
       <div
         class="bg-muted flex h-50 flex-3 flex-col justify-between p-6 text-white">
-        <h3>Lorem Ipsum Dolor Sit Amet</h3>
+        <header>
+          <h3>Lorem Ipsum Dolor Sit Amet</h3>
+        </header>
         <p class="text-xs">
           Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do
           eiusmod tempor incididunt ut labore et dolore magna aliqua.
         </p>
+      </div>
+    </div>
+  </section>
+  <section class="gap-y-12!">
+    <header class="content flex flex-col items-center text-center">
+      <h2>Lorem Ipsum</h2>
+    </header>
+
+    <div class="content items-center">
+      <div class="half">
+        <div
+          class="tile bg-muted/10 aspect-3/1 w-full rounded-3xl border-none md:aspect-video">
+        </div>
+      </div>
+      <div class="half">
+        <header>
+          <h3>Lorem Ipsum Dolor Sit Amet</h3>
+        </header>
+        <p>
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do
+          eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad
+          minim veniam, quis nostrud exercitation ullamco laboris nisi ut
+          aliquip ex ea commodo consequat.
+        </p>
+        <button type="button" class="lg:mt-8">Lorem Ipsum</button>
+      </div>
+    </div>
+
+    <div class="content items-center">
+      <div class="half order-2 lg:order-0">
+        <header>
+          <h3>Consectetur Adipiscing Elit</h3>
+        </header>
+        <p>
+          Duis aute irure dolor in reprehenderit in voluptate velit esse cillum
+          dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non
+          proident, sunt in culpa qui officia deserunt mollit anim id est
+          laborum.
+        </p>
+        <button type="button" class="lg:mt-8">Learn More</button>
+      </div>
+      <div class="half order-1 lg:order-0">
+        <div
+          class="tile bg-muted/10 aspect-3/1 w-full rounded-3xl border-none md:aspect-video">
+        </div>
+      </div>
+    </div>
+
+    <div class="content items-center">
+      <div class="half">
+        <div
+          class="tile bg-muted/10 aspect-3/1 w-full rounded-3xl border-none md:aspect-video">
+        </div>
+      </div>
+      <div class="half">
+        <header>
+          <h3>Sed Do Eiusmod Tempor</h3>
+        </header>
+        <p>
+          Curabitur pretium tincidunt lacus. Nulla gravida orci a odio. Nullam
+          varius, turpis et commodo pharetra, est eros bibendum elit, nec luctus
+          magna felis sollicitudin mauris.
+        </p>
+        <button type="button" class="lg:mt-8">Lorem Ipsum</button>
       </div>
     </div>
   </section>

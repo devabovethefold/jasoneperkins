@@ -1,10 +1,22 @@
-@reference "tailwindcss";
+@reference "../global.css";
 
 .site-logo svg {
-  @apply h-6 w-auto;
-  color: var(--color-content);
+  @apply text-content h-6 w-auto;
 }
 
 .site-logo svg * {
   fill: currentColor;
+}
+
+.submenu {
+  @apply bg-page border-border-subtle rounded-xl border p-4 shadow-xl backdrop-blur-md;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.submenu-item {
+  @apply text-content block rounded-lg px-3 py-2 text-sm no-underline transition-all duration-200 hover:translate-x-1;
+
+  &:hover {
+    @apply bg-surface-hover text-link;
+  }
 }

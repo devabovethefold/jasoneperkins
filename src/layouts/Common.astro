@@ -33,7 +33,7 @@ const { info, seo }: Props = Astro.props
     <a href="#maincontent" id="skipLink">Skip to main content</a>
     <Header {identity} />
     <main id="maincontent">
-      <Hero />
+      <Hero {info} />
       <slot />
     </main>
     <Footer />

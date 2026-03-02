@@ -2,11 +2,79 @@
   "main": [
     {
       "title": "Home",
-      "url": "/"
+      "url": "/",
+      "items": [
+        {
+          "title": "Hero",
+          "url": "/home/01-hero"
+        },
+        {
+          "title": "Struggles",
+          "url": "/home/02-struggles"
+        },
+        {
+          "title": "Solution",
+          "url": "/home/03-solution"
+        },
+        {
+          "title": "Benefits",
+          "url": "/home/04-benefits"
+        },
+        {
+          "title": "Testimonials",
+          "url": "/home/05-testimonials"
+        },
+        {
+          "title": "Process",
+          "url": "/home/06-process"
+        },
+        {
+          "title": "Reasons",
+          "url": "/home/07-reasons"
+        },
+        {
+          "title": "Features",
+          "url": "/home/08-features"
+        },
+        {
+          "title": "FAQs",
+          "url": "/home/09-faqs"
+        },
+        {
+          "title": "CTA",
+          "url": "/home/10-cta"
+        },
+        {
+          "title": "Subscription",
+          "url": "/home/11-subscription"
+        }
+      ]
     },
     {
       "title": "About",
-      "url": "/about"
+      "url": "/about",
+      "items": [
+        {
+          "title": "Story",
+          "url": "/about/01-story"
+        },
+        {
+          "title": "People",
+          "url": "/about/02-people"
+        },
+        {
+          "title": "Problem",
+          "url": "/about/03-problem"
+        },
+        {
+          "title": "Results",
+          "url": "/about/04-results"
+        },
+        {
+          "title": "Future",
+          "url": "/about/05-future"
+        }
+      ]
     }
   ],
   "footer": [

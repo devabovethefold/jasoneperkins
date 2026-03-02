@@ -4,21 +4,21 @@ import Layout from '@layouts/Common.astro'
 
 // Components
 import CustomImage from '@components/CustomImage.astro'
-import {PortableText} from 'astro-portabletext'
+import { PortableText } from 'astro-portabletext'
 
 // Sanity
-import {fetchPage} from '@sanity/queries/page'
+import { fetchPage } from '@sanity/queries/page'
 
 // Types
-import type {Page} from '@sanity/interfaces/page'
-import type {Info} from '@sanity/interfaces/info'
-import type {Section} from '@sanity/interfaces/section'
-import type {SEO} from '@sanity/interfaces/seo'
+import type { Page } from '@sanity/interfaces/page'
+import type { Info } from '@sanity/interfaces/info'
+import type { Section } from '@sanity/interfaces/section'
+import type { SEO } from '@sanity/interfaces/seo'
 
 // Logic
 const slug = Astro.url.pathname.split('/').pop() || 'index'
 const page: Page = await fetchPage(slug)
-const {info, content, seo}: {info: Info; content: Section[]; seo: SEO} =
+const { info, content, seo }: { info: Info; content: Section[]; seo: SEO } =
   page as Page
 
 // Content
@@ -33,25 +33,34 @@ const process: Section | undefined = content.find(
 <Layout {info} {seo}>
   <section class="grid grid-cols-1 gap-6 md:grid-cols-2">
     <div class="tile flex flex-col items-start p-6">
-      <h2 class="mb-2 text-2xl">Enrollment is Open</h2>
-      <p class="mb-6 flex-grow">
-        Secure your spot for the upcoming fall semester. Spaces are filling up
-        quickly!
+      <header>
+        <h2 class="mb-2 text-2xl">Lorem Ipsum Dolor</h2>
+      </header>
+      <p class="mb-6 grow">
+        Consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore
+        et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud
+        exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
       </p>
-      <button class="btn-primary">Apply Now</button>
+      <button class="btn-primary">Sit Amet</button>
     </div>
 
     <div class="tile flex flex-col items-start p-6">
-      <h2 class="mb-2 text-2xl">Parent Portal</h2>
-      <p class="mb-6 flex-grow">
-        Access your child's daily reports, photos, and center announcements.
+      <header>
+        <h2 class="mb-2 text-2xl">Duis Traiectus</h2>
+      </header>
+      <p class="mb-6 grow">
+        Aute irure dolor in reprehenderit in voluptate velit esse cillum dolore
+        eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non
+        proident.
       </p>
       <button class="btn-primary">Log In</button>
     </div>
   </section>
 
   <section class="space-y-4">
-    <h2 class="mb-4 text-2xl">Recent Updates</h2>
+    <header>
+      <h2 class="mb-4 text-2xl">Recent Updates</h2>
+    </header>
 
     <div
       class="bg-success-subtle border-success/20 flex items-start gap-4 rounded-lg border p-4">
@@ -72,7 +81,7 @@ const process: Section | undefined = content.find(
         </svg>
       </div>
       <div>
-        <p class="text-heading font-semibold">Summer Camp Registration</p>
+        <p class="text-heading font-semibold">Lorem Ipsum Dolor Sit</p>
         <p class="text-sm">
           Schedules are now available in the portal. Registration opens next
           Monday.
@@ -102,7 +111,7 @@ const process: Section | undefined = content.find(
         </svg>
       </div>
       <div>
-        <p class="text-heading font-semibold">Upcoming Closure</p>
+        <p class="text-heading font-semibold">Consectetur Adipiscing</p>
         <p class="text-sm">
           Reminder: The center will be closed this Friday for early childhood
           education staff training.
@@ -111,23 +120,22 @@ const process: Section | undefined = content.find(
     </div>
   </section>
   <section>
-    <h2 class="text-2xl">Frequently Asked Questions</h2>
+    <header>
+      <h2 class="text-2xl">Frequently Asked Questions</h2>
+    </header>
 
     <div class="flex flex-col">
       <details name="faq-accordion">
-        <summary>What are your operating hours?</summary>
+        <summary>Lorem ipsum dolor sit amet?</summary>
         <div>
-          The Early Childhood Learning Center is open Monday through Friday from
-          7:00 AM to 6:00 PM.
+          Consectetur adipiscing elit, sed do eiusmod tempor incididunt ut
+          labore et dolore magna aliqua.
         </div>
       </details>
 
       <details name="faq-accordion">
-        <summary>Are meals provided?</summary>
+        <summary>Ut enim ad minim veniam?</summary>
         <div>
-          Yes, we provide a nutritious breakfast, hot lunch, and an afternoon
-          snack.
-
           <p>
             Lorem ipsum, dolor sit amet consectetur adipisicing elit. Iure eum
             ab alias repudiandae laudantium ipsum! Nesciunt quae, consequuntur

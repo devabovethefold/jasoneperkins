@@ -47,13 +47,3 @@ h6 {
 .tagline {
   @apply text-tiny font-bold tracking-widest uppercase;
 }
-
-:is(p, ul, ol):not(:last-of-type) {
-  @apply mb-6;
-}
-
-p:last-of-type,
-header > p:not(:last-of-type),
-hgroup > p:not(:last-of-type) {
-  @apply mb-0;
-}

@@ -5,3 +5,17 @@ header:has(h2) {
 hgroup:has(h2) {
   @apply space-y-3;
 }
+
+header:has(h3) {
+  @apply mb-4;
+}
+
+:is(p, ul, ol):not(:last-child) {
+  @apply mb-6;
+}
+
+p:last-child,
+header > p:not(:last-child),
+hgroup > p:not(:last-child) {
+  @apply mb-0;
+}

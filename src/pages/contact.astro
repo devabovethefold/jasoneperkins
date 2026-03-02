@@ -3,22 +3,22 @@
 import Layout from '@layouts/Common.astro'
 
 // Components
-import {Image} from 'astro:assets'
-import {PortableText} from 'astro-portabletext'
+import { Image } from 'astro:assets'
+import { PortableText } from 'astro-portabletext'
 
 // Sanity
-import {fetchPage} from '@sanity/queries/page'
+import { fetchPage } from '@sanity/queries/page'
 
 // Types
-import type {Page} from '@sanity/interfaces/page'
-import type {Info} from '@sanity/interfaces/info'
-import type {Section} from '@sanity/interfaces/section'
-import type {SEO} from '@sanity/interfaces/seo'
+import type { Page } from '@sanity/interfaces/page'
+import type { Info } from '@sanity/interfaces/info'
+import type { Section } from '@sanity/interfaces/section'
+import type { SEO } from '@sanity/interfaces/seo'
 
 // Logic
 const slug = Astro.url.pathname.split('/').pop() || 'index'
 const page: Page = await fetchPage(slug)
-const {info, content, seo}: {info: Info; content: Section[]; seo: SEO} =
+const { info, content, seo }: { info: Info; content: Section[]; seo: SEO } =
   page as Page
 ---
 
@@ -29,4 +29,12 @@ const {info, content, seo}: {info: Info; content: Section[]; seo: SEO} =
       <p>{info.subTitle}</p>
     </hgroup>
   </header>
+  <section>
+    <p>
+      Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod
+      tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim
+      veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea
+      commodo consequat.
+    </p>
+  </section>
 </Layout>

@@ -1,10 +1,17 @@
 ---
+// Types
+import type { Info } from '@utilities/sanity/interfaces/info'
 
+// Props
+interface Props {
+  info: Info
+}
+
+const { info }: Props = Astro.props
 ---
 
-<header class="content pt-24">
+<header class="content pt-24 pb-12">
   <hgroup>
-    <h1>Site Foundation</h1>
-    <p>Premium Web Starter Kit</p>
+    <h1>{info.title}</h1>
   </hgroup>
 </header>

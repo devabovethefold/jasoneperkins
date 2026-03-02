@@ -29,7 +29,7 @@ if (logoUrl && logoUrl.endsWith('.svg')) {
 ---
 
 <header
-  class="animate-scroll animate-both animate-linear add-shadow content bg-page sticky top-0 z-20 gap-y-4 py-4">
+  class="animate-scroll animate-both animate-linear add-shadow content bg-page sticky top-0 z-20 gap-y-4 py-4 overflow-y-visible!">
   <address class="flex items-center justify-end">
     <button
       type="button"
@@ -56,13 +56,43 @@ if (logoUrl && logoUrl.endsWith('.svg')) {
     <a href="/" class="site-logo">
       {logoSvg && <Fragment set:html={logoSvg} />}
     </a>
-    <ul class="flex gap-8">
+    <ul class="flex gap-8 mb-0!">
       {
-        navigation.main.map(({ url, title }) => (
-          <li>
-            <a href={url} class="btn btn-transparent p-0!">
-              {title}
-            </a>
+        navigation.main.map(({ url, title, items }) => (
+          <li
+            class="group relative"
+            x-data="{ isOpen: false }"
+            @mouseenter="isOpen = true"
+            @mouseleave="isOpen = false">
+            {items ? (
+              <>
+                <button
+                  class="btn btn-transparent flex items-center gap-1 p-0! transition-colors"
+                  :class="isOpen ? 'text-link' : ''"
+                  aria-haspopup="true"
+                  :aria-expanded="isOpen">
+                  {title}
+                  <Icon name="lucide:chevron-down" class="size-4" />
+                </button>
+                <ul
+                  x-show="isOpen"
+                  x-transition
+                  x-cloak
+                  class="submenu absolute top-full left-0 z-50 min-w-48 space-y-1">
+                  {items.map(subItem => (
+                    <li>
+                      <a href={subItem.url} class="submenu-item">
+                        {subItem.title}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            ) : (
+              <a href={url} class="btn btn-transparent p-0!">
+                {title}
+              </a>
+            )}
           </li>
         ))
       }

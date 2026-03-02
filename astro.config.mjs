@@ -42,7 +42,8 @@ export default defineConfig({
         'line-md': [
           'moon-to-sunny-outline-loop-transition',
           'sunny-outline-to-moon-loop-transition'
-        ]
+        ],
+        lucide: ['chevron-down']
       }
     }),
     react(),
